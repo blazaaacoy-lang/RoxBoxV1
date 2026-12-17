@@ -8,22 +8,23 @@
 :root{--bg:#07111f;--card:#0e1d33;--border:#1e3a5f;--blue:#00d4ff;--diamond:#8ff3ff;--text:#eaf6ff;--muted:#7fa3c7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 0%,#0d2b4e,#07111f 50%,#030812);min-height:100vh;overflow-x:hidden;padding:60px 0 75px}
-#top{position:fixed;top:0;left:0;right:0;height:55px;background:rgba(10,25,45,.88);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:100}
-#top b{font-size:20px;letter-spacing:2px;color:var(--diamond);text-shadow:0 0 12px rgba(143,243,255,.8)}
-#nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:rgba(10,25,45,.92);border-top:1px solid var(--border);display:flex;z-index:100}
+#top{position:fixed;top:0;left:0;right:0;height:55px;background:rgba(10,25,45,.9);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:100}
+#top b{font-size:19px;letter-spacing:2px;color:var(--diamond);text-shadow:0 0 12px rgba(143,243,255,.8)}
+#nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:rgba(10,25,45,.93);border-top:1px solid var(--border);display:flex;z-index:100}
 #nav button{flex:1;background:none;color:var(--muted);border:0;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-#nav button.on{color:var(--diamond)}
-button,input,select,textarea{font-size:15px;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
+#nav button.on{color:var(--diamond);text-shadow:0 0 10px var(--blue)}
+button,input,select,textarea{font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
 .btn{background:linear-gradient(135deg,#0066ff,#00d4ff);color:#fff;border:0;font-weight:bold;cursor:pointer;transition:transform .12s}
 .btn:active{transform:scale(.93)}
 .btn.gold{background:linear-gradient(135deg,#ffb800,#ff6a00)}
 .btn.red{background:linear-gradient(135deg,#ff2d55,#ff0066)}
 .btn.green{background:linear-gradient(135deg,#00c853,#00e676)}
-.card{background:rgba(14,29,51,.88);border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px}
+.btn.sm{padding:6px 10px;font-size:12px}
+.card{background:rgba(14,29,51,.9);border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px}
 .hide{display:none!important}
 .center{text-align:center}
 .rox{color:var(--diamond);font-weight:bold}
-#msg{position:fixed;top:58px;left:0;right:0;background:rgba(0,212,255,.15);border-bottom:1px solid var(--blue);padding:10px;text-align:center;z-index:200;display:none;font-size:14px}
+#msg{position:fixed;top:58px;left:0;right:0;background:rgba(0,212,255,.18);border-bottom:1px solid var(--blue);padding:10px;text-align:center;z-index:200;display:none;font-size:14px}
 #loginScreen{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#0d3050,#040c18)}
 #loginScreen h1{font-size:42px;margin:0 0 5px;color:var(--diamond);text-shadow:0 0 20px var(--blue);letter-spacing:4px}
 #authBox{width:100%;max-width:380px}
@@ -31,6 +32,12 @@ button,input,select,textarea{font-size:15px;padding:10px 13px;border-radius:10px
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tabs button{flex:1;background:var(--card);color:var(--muted)}
 .tabs button.on{background:linear-gradient(135deg,#0066ff,#00d4ff);color:#fff}
+.game-card{background:#122540;border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer}
+.game-card img{width:100%;height:120px;object-fit:cover;display:block;background:#0a1a2e}
+.game-card .info{padding:10px}
+.game-card .ttl{font-weight:bold;color:var(--diamond)}
+.small{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #gameArea{position:fixed;inset:0;z-index:150;background:#000}
 #gameArea canvas{width:100%;height:100%;display:block;touch-action:none}
 #gameUI{position:absolute;inset:0;pointer-events:none}
@@ -43,16 +50,28 @@ button,input,select,textarea{font-size:15px;padding:10px 13px;border-radius:10px
 #chatBox{position:absolute;left:10px;top:55px;width:200px;max-height:180px;overflow-y:auto;font-size:12px;background:rgba(0,10,25,.6);border-radius:10px;padding:6px;pointer-events:auto}
 #chatInput{position:absolute;bottom:85px;left:10px;width:200px;padding:6px;font-size:13px;pointer-events:auto}
 .friend-row{display:flex;align-items:center;justify-content:space-between;background:#122540;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+.studio-bar{display:flex;gap:6px;overflow-x:auto;padding:8px}
+.studio-bar button{white-space:nowrap;font-size:12px;padding:8px 10px}
+.prop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;font-size:13px}
+.prop label{color:var(--muted);min-width:75px}
+.prop input,.prop select{padding:6px;font-size:13px;flex:1}
+.part-item{background:#122540;border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px}
+.part-item.sel{border-color:var(--blue);background:#0f3355}
+.verified{color:#00d4ff;text-shadow:0 0 8px #00d4ff}
 </style>
 </head>
 <body>
 <div id="msg"></div>
 
+<!-- LOGIN -->
 <div id="loginScreen">
   <h1>ROXBOX</h1>
   <p style="color:var(--muted);margin:0 0 18px">Dunia Kreatif Berkilau</p>
   <div id="authBox" class="card">
-    <div class="tabs"><button id="tabLogin" class="on" onclick="showAuth('login')">Masuk</button><button id="tabReg" onclick="showAuth('reg')">Daftar</button></div>
+    <div class="tabs">
+      <button id="tabLogin" class="on" onclick="showAuth('login')">Masuk</button>
+      <button id="tabReg" onclick="showAuth('reg')">Daftar</button>
+    </div>
     <div id="loginForm">
       <input id="liName" placeholder="Nama Akun">
       <input id="liPass" type="password" placeholder="Password">
@@ -68,31 +87,161 @@ button,input,select,textarea{font-size:15px;padding:10px 13px;border-radius:10px
   </div>
 </div>
 
-<div id="top"><b>ROXBOX</b><span class="card" style="margin:0;padding:6px 12px;border-radius:20px;font-size:13px">⬡ <span id="rx" class="rox">0</span></span></div>
+<!-- TOP -->
+<div id="top">
+  <b>ROXBOX</b>
+  <span class="card" style="margin:0;padding:6px 12px;border-radius:20px;font-size:13px">⬡ <span id="rx" class="rox">0</span></span>
+</div>
 
+<!-- BERANDA -->
 <div id="t_home">
-  <div class="card"><b id="nm" style="font-size:18px;color:var(--diamond)"></b> <span id="bd"></span><br><small id="accType" style="color:var(--muted)"></small><br><br><input id="ni" placeholder="Ganti nama" style="width:48%"> <button class="btn" onclick="rename()">Simpan</button></div>
-  <div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">🌍 RoxBox World</h3><button class="btn" style="width:100%;height:52px;font-size:19px" onclick="startGame()">▶ Main Sekarang</button></div>
-  <div class="card center"><h3 style="margin:0 0 8px;color:var(--diamond)">👥 Teman</h3><input id="friendName" placeholder="Ketik nama teman" style="width:65%"><button class="btn" onclick="addFriend()">➕</button><div id="friendList" style="margin-top:10px"></div><div id="notifList" style="margin-top:10px"></div></div>
+  <div class="card">
+    <b id="nm" style="font-size:18px;color:var(--diamond)"></b> <span id="bd"></span>
+    <br><small id="bioShow" class="small"></small>
+    <br><small id="accType" class="small"></small>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">🌍 Game</h3>
+    <input id="searchGame" placeholder="Cari game..." style="width:100%;margin-bottom:8px" oninput="renderGames()">
+    <div id="gameList" class="grid2"></div>
+    <br>
+    <button class="btn green" style="width:100%" onclick="openPublish()">➕ Publish Game</button>
+  </div>
+  <div class="card center">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">👥 Teman</h3>
+    <input id="friendName" placeholder="Ketik nama teman" style="width:65%">
+    <button class="btn" onclick="addFriend()">➕</button>
+    <div id="friendList" style="margin-top:10px"></div>
+    <div id="notifList" style="margin-top:10px"></div>
+  </div>
 </div>
 
+<!-- DETAIL GAME -->
+<div id="t_detail" class="hide">
+  <div class="card">
+    <button class="btn sm" onclick="tab('home')">← Kembali</button>
+    <img id="dThumb" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-top:10px;background:#0a1a2e">
+    <h2 id="dName" style="margin:10px 0 4px;color:var(--diamond)"></h2>
+    <div id="dCreator" class="small"></div>
+    <div id="dDate" class="small"></div>
+    <div id="dVisit" class="small"></div>
+    <p id="dDesc" style="margin:10px 0"></p>
+    <button class="btn" style="width:100%;height:50px;font-size:18px" onclick="playSelected()">▶ Play</button>
+    <br><br>
+    <button class="btn gold" style="width:100%" onclick="findServer()">🔍 Cari Server</button>
+    <br><br>
+    <button class="btn" style="width:100%" onclick="promoteGame()">🚀 Promosi (bot rame)</button>
+  </div>
+</div>
+
+<!-- AVATAR -->
 <div id="t_av" class="hide">
-  <canvas id="avc" width="300" height="300" style="display:block;margin:10px auto;border-radius:16px;border:1px solid var(--border)"></canvas>
-  <div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">💎 Item</h3><div id="shop" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></div>
+  <canvas id="avc" width="320" height="320" style="display:block;margin:10px auto;border-radius:16px;border:1px solid var(--border);background:radial-gradient(circle,#0d2b4e,#050d18)"></canvas>
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">💎 Item</h3>
+    <div id="shop" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">🧢 Item Komunitas</h3>
+    <div id="commItems" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+  </div>
 </div>
 
+<!-- ROXUT -->
 <div id="t_rx" class="hide">
-  <div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">⬡ Roxut</h3><button class="btn" style="width:100%" onclick="watch()">🎬 Tonton Iklan (+10)</button></div>
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">⬡ Dapat Roxut</h3>
+    <input id="rxWant" type="number" value="10" min="1" style="width:100%;margin-bottom:8px">
+    <small class="small">Iklan otomatis berapa detik sesuai jumlah Roxut.</small><br><br>
+    <button class="btn" style="width:100%" onclick="watchAd()">🎬 Tonton Iklan</button>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">🎥 Upload Iklan</h3>
+    <input type="file" id="adFile" accept="video/*" style="width:100%">
+    <button class="btn" style="width:100%;margin-top:8px" onclick="uploadAd()">Upload</button>
+    <div id="adList" style="margin-top:8px"></div>
+  </div>
 </div>
 
+<!-- STUDIO -->
+<div id="t_studio" class="hide">
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">🛠 RoxBox Studio</h3>
+    <div class="studio-bar">
+      <button class="btn" onclick="addPart('box')">+ Kubus</button>
+      <button class="btn" onclick="addPart('sphere')">+ Bola</button>
+      <button class="btn" onclick="addPart('floor')">+ Lantai</button>
+      <button class="btn" onclick="addPart('cylinder')">+ Silinder</button>
+      <button class="btn" onclick="addPart('cone')">+ Kerucut</button>
+    </div>
+    <div id="studioCanvasWrap" style="height:260px;background:#0a1525;border-radius:12px;overflow:hidden">
+      <canvas id="stc" style="width:100%;height:100%;display:block"></canvas>
+    </div>
+    <div class="studio-bar">
+      <button class="btn green" onclick="dupPart()">📋 Copy</button>
+      <button class="btn red" onclick="delPart()">🗑 Hapus</button>
+      <button class="btn" onclick="groupParts()">📦 Group</button>
+      <button class="btn" onclick="saveMap()">💾 Simpan</button>
+    </div>
+    <div id="partList"></div>
+    <h4 style="margin:10px 0 6px;color:var(--diamond)">Properti</h4>
+    <div id="propPanel"><small class="small">Pilih part dulu.</small></div>
+    <h4 style="margin:10px 0 6px;color:var(--diamond)">📜 Script JS Part</h4>
+    <textarea id="partScript" style="width:100%;height:80px;font-family:monospace;font-size:12px" placeholder="// Jalan saat part diklik"></textarea>
+    <button class="btn green" style="width:100%;margin-top:6px" onclick="saveScript()">💾 Simpan Script</button>
+    <h4 style="margin:10px 0 6px;color:var(--diamond)">🎮 Publish Game</h4>
+    <input id="pubName" placeholder="Nama Game" style="width:100%;margin-bottom:6px">
+    <textarea id="pubDesc" placeholder="Deskripsi" style="width:100%;height:60px;margin-bottom:6px"></textarea>
+    <input type="file" id="pubThumb" accept="image/*" style="width:100%;margin-bottom:6px">
+    <button class="btn gold" style="width:100%" onclick="publishGame()">🚀 Publish</button>
+    <h4 style="margin:10px 0 6px;color:var(--diamond)">🧢 Publish Item Avatar</h4>
+    <input id="itemName" placeholder="Nama Item" style="width:100%;margin-bottom:6px">
+    <input id="itemPrice" type="number" placeholder="Harga Roxut" style="width:100%;margin-bottom:6px">
+    <select id="itemType" style="width:100%;margin-bottom:6px">
+      <option value="hat">Topi</option>
+      <option value="shirt">Baju</option>
+      <option value="acc">Aksesoris</option>
+    </select>
+    <button class="btn gold" style="width:100%" onclick="publishItem()">🧢 Publish Item</button>
+  </div>
+</div>
+
+<!-- MARKET -->
+<div id="t_market" class="hide">
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">🛒 Marketplace Tool</h3>
+    <div id="marketList"></div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div id="t_prof" class="hide">
+  <div class="card">
+    <h3 style="margin:0 0 8px;color:var(--diamond)">👤 Profil</h3>
+    <input id="profName" placeholder="Nama" style="width:100%;margin-bottom:8px">
+    <textarea id="profBio" placeholder="Bio" style="width:100%;height:70px;margin-bottom:8px"></textarea>
+    <button class="btn" style="width:100%" onclick="saveProfile()">💾 Simpan Profil</button>
+  </div>
+</div>
+
+<!-- NAV -->
 <div id="nav">
   <button class="on" onclick="tab('home')">🏠<br>Beranda</button>
   <button onclick="tab('av')">🧍<br>Avatar</button>
   <button onclick="tab('rx')">⬡<br>Roxut</button>
+  <button onclick="tab('studio')">🛠<br>Studio</button>
+  <button onclick="tab('market')">🛒<br>Market</button>
+  <button onclick="tab('prof')">👤<br>Profil</button>
 </div>
 
-<div id="ov" class="hide" style="position:fixed;inset:0;z-index:400;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="adv" style="color:#fff;font-size:24px">IKLAN ROXBOX</div><h2 id="cd" style="margin:10px;color:#fff"></h2></div>
+<!-- IKLAN OVERLAY -->
+<div id="ov" class="hide" style="position:fixed;inset:0;z-index:400;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div id="adv" style="color:#fff;font-size:22px;text-align:center"></div>
+  <h2 id="cd" style="margin:10px;color:#fff"></h2>
+  <button class="btn red" onclick="skipAd()">✖ Skip (gagal dapat Roxut)</button>
+</div>
 
+<!-- GAME AREA -->
 <div id="gameArea" class="hide">
   <canvas id="gc"></canvas>
   <div id="gameUI">
@@ -114,7 +263,9 @@ button,input,select,textarea{font-size:15px;padding:10px 13px;border-radius:10px
 <script src="firebase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="app.js"></script>
+<script src="avatar.js"></script>
+<script src="games.js"></script>
 <script src="world.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init()</script>
+<script src="studio.js"></script>
+<script src="market.js"></script>
 </body></html>
