@@ -78,7 +78,6 @@ function buildGameGuy(data){
  if(w.includes("mahkota"))add(mkBox(1.2,.35,1.2,0xffd700,0,4.45,0));
  if(w.includes("sayap")){const a=mkBox(.12,1.9,1.2,0xb04bff,-1.3,2.5,-.75),b=mkBox(.12,1.9,1.2,0xb04bff,1.3,2.5,-.75);a.rotation.z=.4;b.rotation.z=-.4;add(a,b)}
  const L=["aL","aR","lL","lR"];
- // kasih nama ke lengan/kaki buat animasi (index 2,3,4,5)
  [g.children[2],g.children[3],g.children[4],g.children[5]].forEach((c,i)=>c.name=L[i]);
  g.add(makeLabel(data.name||"Player",data.verified));
  return g;
@@ -93,15 +92,11 @@ function setupWorld(){
  gC=new THREE.PerspectiveCamera(60,1,.1,600);
  gS.add(new THREE.AmbientLight(0xffffff,1));
  const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(40,60,30);gS.add(d);
- // lantai cerah
- const floor=mkBox(400,1,400,0x7ddc5b,0,-.5,0);
- gS.add(floor);
+ gS.add(mkBox(400,1,400,0x7ddc5b,0,-.5,0));
  const gr=new THREE.GridHelper(400,100,0xffffff,0x6cc94c);
  gr.position.y=.02;gS.add(gr);
- // matahari
  const sun=new THREE.Mesh(new THREE.SphereGeometry(8,16,16),new THREE.MeshBasicMaterial({color:0xfff176}));
  sun.position.set(80,90,-100);gS.add(sun);
- // awan
  for(let i=0;i<10;i++){
   const cl=new THREE.Mesh(new THREE.SphereGeometry(6+Math.random()*4,10,10),new THREE.MeshLambertMaterial({color:0xffffff}));
   cl.position.set((Math.random()-.5)*180,30+Math.random()*15,(Math.random()-.5)*180);
@@ -118,7 +113,6 @@ function resizeWorld(){
 }
 
 function loadMapParts(gid){
- // hapus part lama
  worldObjs.forEach(o=>gS.remove(o));
  worldObjs=[];
  db.ref("games/"+gid+"/map").once("value").then(s=>{
@@ -126,9 +120,8 @@ function loadMapParts(gid){
   if(d&&Array.isArray(d)){
    d.forEach(p=>spawnMapPart(p));
   }else{
-   // default: beberapa bola warna-warni
    for(let i=0;i<8;i++){
-    spawnMapPart({type:"sphere",color:"#"+(0x333333+Math.floor(Math.random()*0xcccccc)).toString(16).slice(0,6),x:(Math.random()-.5)*30,y:1.2,z:(Math.random()-.5)*30});
+    spawnMapPart({type:"sphere",color:"#"+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,"0"),x:(Math.random()-.5)*30,y:1.2,z:(Math.random()-.5)*30});
    }
   }
  });
@@ -150,7 +143,6 @@ function enterGame(gid,sid){
  curGame=gid;curServer=sid||"main";
  setupWorld();
  loadMapParts(gid);
- // spawn player
  if(gP)gS.remove(gP);
  gP=buildGameGuy({...userData,wear:userData.wear||[]});
  gP.position.set(0,0,0);gS.add(gP);
@@ -162,8 +154,8 @@ function enterGame(gid,sid){
   startOnlineTracking(gid);
   db.ref("online/"+currentUser.uid).update({game:gid,server:sid||"main",x:0,y:0,z:0,rot:0,wear:userData.wear||[],gender:userData.gender||"L",verified:!!userData.verified});
  }
- // listen pemain lain & bot di game+server sama
- db.ref("online").on("value",s=>{
+ if(window._worldOnlineRef)db.ref("online").off("value",window._worldOnlineRef);
+ window._worldOnlineRef=s=>{
   const all=s.val()||{};
   const now=Date.now();
   Object.keys(all).forEach(uid=>{
@@ -179,7 +171,6 @@ function enterGame(gid,sid){
    const o=otherMeshes[uid];
    const target={x:p.x||0,y:p.y||0,z:p.z||0,rot:p.rot||0};
    if(o.bot){
-    // bot jalan-jalan kecil
     o.mesh.position.set(target.x,0,target.z+Math.sin(now/500+uid.length)*1.5);
     o.mesh.rotation.y=now/1000;
    }else{
@@ -187,7 +178,6 @@ function enterGame(gid,sid){
     o.mesh.rotation.y=target.rot;
    }
   });
-  // hapus yang udah keluar/expired
   Object.keys(otherMeshes).forEach(uid=>{
    const p=all[uid];
    if(!p||p.game!==curGame||p.server!==curServer||(p.isBot&&p.expires<now)){
@@ -195,8 +185,8 @@ function enterGame(gid,sid){
     delete otherMeshes[uid];
    }
   });
- });
- // chat in-game
+ };
+ db.ref("online").on("value",window._worldOnlineRef);
  if(chatRef)chatRef.off();
  $("chatBox").innerHTML="";
  chatRef=db.ref("chat/"+gid+"/"+curServer).limitToLast(25);
@@ -214,7 +204,6 @@ function worldLoop(){
  if(!inGame)return;
  requestAnimationFrame(worldLoop);
  gameStep();
- // kirim posisi ke firebase tiap beberapa frame
  posTick++;
  if(posTick%10===0&&currentUser){
   db.ref("online/"+currentUser.uid).update({
@@ -241,7 +230,6 @@ function gameStep(){
  gv.vy-=.022;gv.y+=gv.vy;
  if(gv.y<0){gv.y=0;gv.vy=0}
  gP.position.y=gv.y;
- // animasi
  if(gv.y>0){
   gv.L.forEach(l=>{if(l)l.rotation.x=-2.4});
  }else{
@@ -267,6 +255,7 @@ function stopGame(){
  inGame=0;
  $("gameArea").classList.add("hide");
  if(chatRef){chatRef.off();chatRef=null}
+ if(window._worldOnlineRef){db.ref("online").off("value",window._worldOnlineRef);window._worldOnlineRef=null}
  if(currentUser)db.ref("online/"+currentUser.uid).remove();
  Object.values(otherMeshes).forEach(o=>gS&&gS.remove(o.mesh));
  otherMeshes={};
