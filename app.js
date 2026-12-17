@@ -3,7 +3,6 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let app,auth,db,currentUser=null,userData=null;
 let tabNow="home",adT=null,adSkipped=false,inGame=0;
 let onlinePlayers={},friendsData={},pendingReqs={};
-let selectedGameId=null;
 
 const toEmail=n=>n.toLowerCase().replace(/[^a-z0-9]/g,"")+"@roxbox.app";
 function say(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",2800)}
