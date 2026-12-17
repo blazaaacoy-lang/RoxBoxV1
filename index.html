@@ -1017,8 +1017,25 @@ function gameLoop(){
  if(gState.J&&gState.y<=0){gState.vy=.42;sfx(1);}
  gState.vy-=.022;gState.y+=gState.vy;if(gState.y<0){gState.y=0;gState.vy=0;}gP.position.y=gState.y;
  if(gState.y>0)gState.L.forEach(l=>l&&(l.rotation.x=-2.4));
- else{const sw=Math.sin(gState.w)*.8;if(gState.L[0])gState.L[0].rotation.x=sw;if(gState.L[1])gState.L[1].rotation.x=-sw;if(gState.L[2])gState.L[2].rotation.x=-sw;if(gState.L[3])gState.L[3].rotation.x=sw;const st=Math.sin(gState.
-  </script>
+ else{const sw=Math.sin(gState.w)*.8;if(gState.L[0])gState.L[0].rotation.x=sw;if(gState.L[1])gState.L[1].rotation.x=-sw;if(gState.L[2])gState.L[2].rotation.x=-sw;if(gState.L[3])gState.L[3].rotation.x=sw;const st=Math.sin(gState.w)>0;if(st!==gState.s&&mag>.1)sfx(2);gState.s=st;}
+ const dist=11;gC.position.set(gP.position.x-sa*Math.cos(cpit)*dist,gState.y+3+Math.sin(cpit)*dist,gP.position.z-ca*Math.cos(cpit)*dist);gC.lookAt(gP.position.x,gState.y+2,gP.position.z);
+ posTick++;if(posTick%10===0&&currentUser)db.ref("online/"+currentUser.uid).update({x:+gP.position.x.toFixed(2),y:+gP.position.y.toFixed(2),z:+gP.position.z.toFixed(2),rot:+gP.rotation.y.toFixed(2)});
+ gR.render(gS,gC);
+}
+function stopGame(){
+ $("vGame").classList.add("hide");
+ if(currentUser)db.ref("online/"+currentUser.uid).remove();
+ if(window._worldRef){db.ref("online").off("value",window._worldRef);window._worldRef=null;}
+ if(gameChatRef){gameChatRef.off();gameChatRef=null;}
+ Object.values(otherPlayers).forEach(o=>gS&&gS.remove(o.mesh));otherPlayers={};
+}
+function resetChar(){if(gP){gP.position.set(0,0,0);gState.y=0;gState.vy=0;}}
+function sendGameChat(){
+ const v=$("chatInput").value.trim();if(!v||!curGameId)return;
+ db.ref("chat_game/"+curGameId+"/"+curServerId).push({name:userData.name,msg:v,ts:Date.now()});
+ $("chatInput").value="";
+}
+</script>
   <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
 <script>eruda.init()</script>
-</body></html>                                                                                                                                                                                                                           
+</body></html>
