@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>RoxBox</title>
+<style>
+:root{--bg:#07111f;--card:#0e1d33;--border:#1e3a5f;--blue:#00d4ff;--diamond:#8ff3ff;--text:#eaf6ff;--muted:#7fa3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 0%,#0d2b4e 0%,#07111f 50%,#030812 100%);min-height:100vh;overflow-x:hidden;padding:60px 0 75px}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(45deg,rgba(143,243,255,.03) 0 2px,transparent 2px 22px);pointer-events:none;z-index:0}
+#top{position:fixed;top:0;left:0;right:0;height:55px;background:rgba(10,25,45,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:100}
+#top b{font-size:20px;letter-spacing:2px;color:var(--diamond);text-shadow:0 0 12px rgba(143,243,255,.8)}
+#nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:rgba(10,25,45,.92);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;z-index:100}
+#nav button{flex:1;background:none;color:var(--muted);border:0;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+#nav button.on{color:var(--diamond);text-shadow:0 0 10px var(--blue)}
+button,input,select,textarea{font-size:15px;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
+.btn{background:linear-gradient(135deg,#0066ff,#00d4ff);color:#fff;border:0;font-weight:bold;cursor:pointer;box-shadow:0 4px 16px rgba(0,212,255,.3);transition:transform .12s}
+.btn:active{transform:scale(.93)}
+.btn.gold{background:linear-gradient(135deg,#ffb800,#ff6a00)}
+.btn.red{background:linear-gradient(135deg,#ff2d55,#ff0066)}
+.btn.green{background:linear-gradient(135deg,#00c853,#00e676)}
+.card{background:rgba(14,29,51,.88);border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px;box-shadow:0 0 20px rgba(0,180,255,.08);animation:pop .25s}
+@keyframes pop{from{transform:scale(.93);opacity:0}}
+.hide{display:none!important}
+.center{text-align:center}
+.rox{color:var(--diamond);font-weight:bold}
+#msg{position:fixed;top:58px;left:0;right:0;background:rgba(0,212,255,.15);border-bottom:1px solid var(--blue);padding:10px;text-align:center;z-index:200;display:none;font-size:14px}
+#loginScreen{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#0d3050,#040c18)}
+#loginScreen h1{font-size:42px;margin:0 0 5px;color:var(--diamond);text-shadow:0 0 20px var(--blue);letter-spacing:4px}
+.diamond-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.35}
+.diamond-bg span{position:absolute;width:60px;height:60px;background:linear-gradient(45deg,#8ff3ff,transparent);transform:rotate(45deg);animation:float 6s infinite}
+@keyframes float{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(-25px)}}
+#authBox{position:relative;z-index:2;width:100%;max-width:380px}
+#authBox input,#authBox select{width:100%;margin-bottom:10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--card);color:var(--muted)}
+.tabs button.on{background:linear-gradient(135deg,#0066ff,#00d4ff);color:#fff}
+#studio{position:fixed;inset:0;z-index:250;background:#050d18;display:flex;flex-direction:column}
+#studioTop{height:50px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+#studioBody{flex:1;display:flex;overflow:hidden}
+#studioLeft{width:150px;background:rgba(14,29,51,.95);border-right:1px solid var(--border);overflow-y:auto;padding:8px}
+#studioRight{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#studioCanvasWrap{flex:1;position:relative;background:#0a1525}
+#studioCanvasWrap canvas{width:100%;height:100%;display:block}
+#studioRightPanel{height:40%;background:rgba(14,29,51,.95);border-top:1px solid var(--border);overflow-y:auto;padding:10px}
+.prop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;font-size:13px}
+.prop label{color:var(--muted);min-width:70px}
+.prop input,.prop select{padding:6px;font-size:13px;flex:1}
+.part-item{background:#122540;border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer;font-size:12px}
+.part-item.sel{border-color:var(--blue);background:#0f3355}
+#gameArea{position:fixed;inset:0;z-index:150;background:#000;display:flex;flex-direction:column}
+#gameArea canvas{width:100%;height:100%;display:block;touch-action:none}
+#gameUI{position:absolute;inset:0;pointer-events:none}
+#gameUI button,#gameUI #joy{pointer-events:auto}
+#joy{position:absolute;left:22px;bottom:28px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(143,243,255,.5);touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(143,243,255,.85);box-shadow:0 0 14px var(--blue)}
+#bJ{position:absolute;right:28px;bottom:48px;width:78px;height:78px;border-radius:50%;font-size:30px;background:rgba(143,243,255,.75);color:#003355;border:2px solid var(--diamond)}
+#gameMenu{position:absolute;top:55px;right:10px;width:170px}
+#gameMenu button{width:100%;margin-bottom:6px;padding:9px;font-size:13px}
+#chatBox{position:absolute;left:10px;top:55px;width:200px;max-height:180px;overflow-y:auto;font-size:12px;background:rgba(0,10,25,.6);border-radius:10px;padding:6px;pointer-events:auto}
+#chatBox .me{color:var(--diamond)}
+#chatInput{position:absolute;bottom:85px;left:10px;width:200px;padding:6px;font-size:13px;pointer-events:auto}
+.tab-page{position:relative;z-index:1}
+.friend-row{display:flex;align-items:center;justify-content:space-between;background:#122540;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="msg"></div>
+<div id="loginScreen">
+  <div class="diamond-bg"><span style="top:10%;left:10%"></span><span style="top:30%;left:75%"></span><span style="top:60%;left:20%"></span><span style="top:80%;left:65%"></span></div>
+  <h1>ROXBOX</h1>
+  <p style="color:var(--muted);margin:0 0 18px">Dunia Kreatif Berkilau</p>
+  <div id="authBox" class="card">
+    <div class="tabs"><button id="tabLogin" class="on" onclick="showAuth('login')">Masuk</button><button id="tabReg" onclick="showAuth('reg')">Daftar</button></div>
+    <div id="loginForm">
+      <input id="liEmail" type="email" placeholder="Email">
+      <input id="liPass" type="password" placeholder="Password">
+      <select id="liGender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+      <input id="liName" placeholder="Nama Panggilan (opsional)">
+      <button class="btn" style="width:100%" onclick="doLogin()">▶ Masuk</button>
+    </div>
+    <div id="regForm" class="hide">
+      <input id="rgEmail" type="email" placeholder="Email">
+      <input id="rgPass" type="password" placeholder="Password (min 6)">
+      <input id="rgName" placeholder="Nama Panggilan">
+      <select id="rgGender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+      <button class="btn" style="width:100%" onclick="doRegister()">✨ Daftar</button>
+    </div>
+    <button class="btn gold" style="width:100%;margin-top:10px" onclick="doGuest()">👤 Main sebagai Guest</button>
+  </div>
+</div>
+<div id="top"><b>ROXBOX</b><span class="card" style="margin:0;padding:6px 12px;border-radius:20px;font-size:13px">⬡ <span id="rx" class="rox">0</span></span></div>
+<div id="t_home" class="tab-page">
+  <div class="card"><b id="nm" style="font-size:18px;color:var(--diamond)"></b> <span id="bd"></span><br><small id="accType" style="color:var(--muted)"></small><br><br><input id="ni" placeholder="Ganti nama" style="width:48%"> <button class="btn" onclick="rename()">Simpan</button></div>
+  <div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">🌍 RoxBox World</h3><button class="btn" style="width:100%;height:52px;font-size:19px" onclick="startGame()">▶ Main Sekarang</button><br><br><button class="btn" style="width:100%" onclick="openStudio()">🛠 RoxBox Studio</button></div>
+  <div class="card center"><h3 style="margin:0 0 8px;color:var(--diamond)">👥 Teman</h3><input id="friendName" placeholder="Ketik nama teman" style="width:65%"><button class="btn" onclick="addFriend()">➕</button><div id="friendList" style="margin-top:10px"></div><div id="notifList" style="margin-top:10px"></div></div>
+</div>
+<div id="t_av" class="tab-page hide"><canvas id="avc" width="360" height="360" style="display:block;margin:10px auto;border-radius:16px;border:1px solid var(--border)"></canvas><div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">💎 Item</h3><div id="shop" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></div></div>
+<div id="t_rx" class="tab-page hide"><div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">⬡ Roxut</h3><select id="tier" style="width:100%;margin-bottom:8px"></select><button class="btn" style="width:100%" onclick="watch()">🎬 Tonton Iklan</button></div><div class="card"><h3 style="margin:0 0 8px;color:var(--diamond)">🎥 Iklan Saya</h3><input type="file" id="vf" accept="video/*" style="width:100%"><div id="adl" style="margin-top:8px"></div></div></div>
+<div id="nav"><button class="on" onclick="tab('home')">🏠<br>Beranda</button><button onclick="tab('av')">🧍<br>Avatar</button><button onclick="tab('rx')">⬡<br>Roxut</button></div>
+<div id="ov" class="hide" style="position:fixed;inset:0;z-index:400;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="adv" style="width:100%;text-align:center"></div><h2 id="cd" style="margin:10px"></h2></div>
+<div id="gameArea" class="hide"><canvas id="gc"></canvas><div id="gameUI"><div id="joy"><div id="knob"></div></div><button id="bJ">⤒</button><button class="btn" style="position:absolute;top:8px;right:8px;padding:8px 12px" onclick="$('gameMenu').classList.toggle('hide')">☰</button><div id="gameMenu" class="card hide"><button class="btn" onclick="resetChar()">🔄 Reset</button><button class="btn red" onclick="stopGame()">🚪 Keluar</button></div><div id="chatBox"></div><input id="chatInput" placeholder="Chat..." onkeydown="if(event.key==='Enter')sendChat()"></div></div>
+<div id="studio" class="hide"><div id="studioTop"><b style="color:var(--diamond)">🛠 STUDIO</b><button class="btn red" onclick="closeStudio()">Tutup</button></div><div id="studioBody"><div id="studioLeft"><button class="btn" style="width:100%;margin-bottom:6px" onclick="addPart('box')">+ Kubus</button><button class="btn" style="width:100%;margin-bottom:6px" onclick="addPart('sphere')">+ Bola</button><button class="btn" style="width:100%;margin-bottom:6px" onclick="addPart('cylinder')">+ Silinder</button><button class="btn" style="width:100%;margin-bottom:10px" onclick="addPart('cone')">+ Kerucut</button><div id="partList"></div></div><div id="studioRight"><div id="studioCanvasWrap"><canvas id="stc"></canvas></div><div id="studioRightPanel"><div id="propPanel"><small style="color:var(--muted)">Pilih part dulu.</small></div><h4 style="margin:10px 0 6px;color:var(--diamond)">📜 Script JS</h4><textarea id="partScript" style="width:100%;height:70px;font-family:monospace;font-size:12px"></textarea><button class="btn green" style="width:100%;margin-top:6px" onclick="saveScript()">💾 Simpan Script</button><button class="btn gold" style="width:100%;margin-top:6px" onclick="saveMap()">💾 Simpan Map</button></div></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body></html>
