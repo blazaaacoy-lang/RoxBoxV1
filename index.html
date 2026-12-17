@@ -9,8 +9,7 @@
 body{margin:0;background:#0b0d12;color:#fff;overflow-x:hidden;user-select:none}
 .hide{display:none!important}
 button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid #2a2f3d;background:#1b1f2a;color:#fff;outline:none}
-.btn{background:#2f6bff;border:0;font-weight:bold;cursor:pointer;transition:transform .1s}
-.btn:active{transform:scale(.94)}
+.btn{background:#2f6bff;border:0;font-weight:bold;cursor:pointer}
 .btn.blue{background:#2f6bff}.btn.green{background:#18a957}.btn.red{background:#e53935}.btn.gray{background:#262b38}.btn.gold{background:#e69a00}
 .sm{padding:6px 10px;font-size:12px;border-radius:8px}
 .card{background:#161922;border:1px solid #262b38;border-radius:14px;padding:12px;margin:10px}
@@ -18,44 +17,31 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .muted{color:#8b93a7;font-size:12px}
 .rox{color:#00d4ff;font-weight:bold}
-.verified{color:#00d4ff}
-
-/* LOGIN */
 #loginScreen{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 15%,#12233d,#07090e)}
-#loginScreen h1{font-size:38px;margin:0;letter-spacing:3px;color:#8ff3ff;text-shadow:0 0 18px #00d4ff}
+#loginScreen h1{font-size:38px;margin:0;letter-spacing:3px;color:#8ff3ff}
 #authBox{width:100%;max-width:360px;margin-top:16px}
 #authBox input,#authBox select{width:100%;margin-bottom:8px}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
 .tabs button{flex:1;background:#1b1f2a;color:#8b93a7}
 .tabs button.on{background:#2f6bff;color:#fff}
-
-/* TOP */
 #topBar{position:fixed;top:0;left:0;right:0;height:54px;background:#10131a;border-bottom:1px solid #222736;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:90}
-#topBar .logo{font-size:20px;font-weight:bold;color:#e9eefc}
+#topBar .logo{font-size:20px;font-weight:bold}
 #topBar .pill{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:20px;padding:5px 10px;font-size:13px}
 .icon-btn{background:#1b1f2a;border:1px solid #2a2f3d;color:#fff;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;padding:0}
-
-/* MAIN */
 #main{padding-top:56px;padding-bottom:66px;min-height:100vh}
 .sec-title{font-size:17px;font-weight:bold;margin:12px 12px 6px;display:flex;justify-content:space-between;align-items:center}
-.chips{display:flex;gap:8px;padding:8px 12px;overflow-x:auto}
-.chips .chip{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:20px;padding:6px 12px;font-size:12px;white-space:nowrap}
 .hscroll{display:flex;gap:10px;overflow-x:auto;padding:4px 12px 8px}
 .gcard{width:132px;flex:0 0 auto;cursor:pointer}
 .gcard img{width:132px;height:88px;object-fit:cover;border-radius:10px;background:#1b2436;display:block}
 .gcard .gt{font-size:12px;font-weight:bold;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcard .gm{font-size:11px;color:#8b93a7;margin-top:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px}
-
-/* FRIEND ROW (ala Roblox) */
 .friend-scroll{display:flex;gap:14px;overflow-x:auto;padding:6px 12px 10px}
 .f-circle{flex:0 0 auto;width:68px;text-align:center;cursor:pointer}
 .f-ava{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#3a6ea5,#1b2b44);border:2px solid #2a3550;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:#fff;margin:0 auto 5px;position:relative}
 .f-online{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#00e676;border:2px solid #10131a}
 .f-name{font-size:11px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .f-playing{font-size:10px;color:#8b93a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* DETAIL */
 #vDetail{padding:8px 12px 90px}
 #dThumb{width:100%;height:190px;object-fit:cover;border-radius:14px;background:#162033;display:block}
 #vDetail h2{margin:10px 0 4px;font-size:20px}
@@ -63,14 +49,11 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 .stat{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap}
 #playBar{position:fixed;bottom:66px;left:0;right:0;padding:8px 12px;background:linear-gradient(transparent,#0b0d12 40%);z-index:80;display:flex;gap:8px}
 #playBar .play-big{flex:1;height:48px;font-size:18px;background:#2f6bff;border:0;border-radius:12px;font-weight:bold}
-
-/* AVATAR */
 #avCanvasWrap{position:relative;height:280px;background:radial-gradient(circle at 50% 40%,#dfe8f5,#b9c7dd);margin:8px 10px;border-radius:16px;overflow:hidden}
 #avc{width:100%;height:100%;display:block}
-#avCanvasWrap .top-tabs{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;background:#fff;border-radius:20px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#avCanvasWrap .top-tabs{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;background:#fff;border-radius:20px;padding:3px}
 #avCanvasWrap .top-tabs button{border:0;background:transparent;color:#555;padding:6px 14px;font-size:12px;border-radius:16px;font-weight:bold}
 #avCanvasWrap .top-tabs button.on{background:#d8dee9;color:#111}
-#avCanvasWrap .corner-left{position:absolute;left:10px;top:10px;background:#fff;border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
 .slots{display:flex;gap:8px;overflow-x:auto;padding:6px 12px}
 .slot{flex:0 0 auto;width:68px;text-align:center;font-size:11px;color:#8b93a7}
 .slot .box{width:68px;height:68px;border-radius:12px;background:#1b1f2a;border:2px solid #2a2f3d;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:4px}
@@ -78,28 +61,20 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 .item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 12px}
 .item-box{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:12px;padding:8px;text-align:center;font-size:11px}
 .item-box .ic{font-size:26px;margin-bottom:4px}
-
-/* NAV */
 #nav{position:fixed;bottom:0;left:0;right:0;height:62px;background:#10131a;border-top:1px solid #222736;display:flex;z-index:95}
 #nav button{flex:1;background:none;border:0;color:#8b93a7;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #nav button.on{color:#fff}
 #nav button .ic{font-size:19px}
-
-/* DRAWER */
 #drawer{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:none}
 #drawer.on{display:block}
-#drawerPanel{position:absolute;top:0;left:0;bottom:0;width:82%;max-width:310px;background:#11141c;padding:16px;overflow-y:auto;border-right:1px solid #262b38}
+#drawerPanel{position:absolute;top:0;left:0;bottom:0;width:82%;max-width:310px;background:#11141c;padding:16px;overflow-y:auto}
 .dr-user{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .dr-ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#8ff3ff,#2f6bff);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#07111f}
 .dr-menu div{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid #1b1f2a;font-size:14px;cursor:pointer}
 .dr-menu div .badge{margin-left:auto;background:#2f6bff;color:#fff;border-radius:12px;padding:1px 7px;font-size:11px}
-
-/* MODAL */
 #modal{position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px}
 #modal.on{display:flex}
 #modalBox{background:#151923;border:1px solid #2a2f3d;border-radius:16px;padding:14px;width:100%;max-width:360px;max-height:86vh;overflow-y:auto}
-
-/* STUDIO (ala gambar 5) */
 #vStudio{position:fixed;inset:0;z-index:200;background:#0c0f15;display:flex;flex-direction:column}
 #stTop{height:46px;background:#d8dbe0;color:#111;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:12px;font-weight:bold;overflow-x:auto}
 #stTop button{background:#f2f3f5;color:#111;border:1px solid #aaa;padding:5px 8px;font-size:11px;border-radius:6px;white-space:nowrap}
@@ -113,8 +88,6 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 #stProps input,#stProps select{width:100%;padding:4px;font-size:11px;margin-bottom:4px}
 .part-row{background:#202533;border:1px solid #2a2f3d;border-radius:6px;padding:5px;margin-bottom:4px;font-size:11px;cursor:pointer}
 .part-row.sel{border-color:#2f6bff;background:#1b2d55}
-
-/* GAME */
 #vGame{position:fixed;inset:0;z-index:210;background:#000}
 #gc{width:100%;height:100%;display:block;touch-action:none}
 #gameUI{position:absolute;inset:0;pointer-events:none}
@@ -126,67 +99,33 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 #chatWrap{position:absolute;left:8px;top:50px;width:190px}
 #chatBox{max-height:130px;overflow-y:auto;font-size:12px;background:rgba(0,0,0,.45);border-radius:8px;padding:5px;margin-bottom:4px}
 #chatInput{width:100%;padding:5px;font-size:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25)}
-
-/* ROXUT OVERLAY */
 #ov{position:fixed;inset:0;z-index:450;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
 #ov.on{display:flex}
-#adv{width:100%;max-width:420px;font-size:22px;font-weight:bold}
-#ov video{width:100%;max-height:60vh;border-radius:10px}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginScreen">
   <h1>ROXBOX</h1>
-  <div class="muted" style="margin-top:4px">Dunia Kreatif Berkilau</div>
   <div id="authBox" class="card">
-    <div class="tabs">
-      <button id="tabLogin" class="on" onclick="showAuth('login')">Masuk</button>
-      <button id="tabReg" onclick="showAuth('reg')">Daftar</button>
-    </div>
-    <div id="loginForm">
-      <input id="liName" placeholder="Nama Akun">
-      <input id="liPass" type="password" placeholder="Password">
-      <button class="btn blue" style="width:100%" onclick="doLogin()">▶ Masuk</button>
-    </div>
-    <div id="regForm" class="hide">
-      <input id="rgName" placeholder="Nama Akun">
-      <input id="rgPass" type="password" placeholder="Password (min 6)">
-      <select id="rgGender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
-      <button class="btn blue" style="width:100%" onclick="doRegister()">✨ Daftar</button>
-    </div>
+    <div class="tabs"><button id="tabLogin" class="on" onclick="showAuth('login')">Masuk</button><button id="tabReg" onclick="showAuth('reg')">Daftar</button></div>
+    <div id="loginForm"><input id="liName" placeholder="Nama Akun"><input id="liPass" type="password" placeholder="Password"><button class="btn blue" style="width:100%" onclick="doLogin()">▶ Masuk</button></div>
+    <div id="regForm" class="hide"><input id="rgName" placeholder="Nama Akun"><input id="rgPass" type="password" placeholder="Password (min 6)"><select id="rgGender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select><button class="btn blue" style="width:100%" onclick="doRegister()">✨ Daftar</button></div>
     <button class="btn gold" style="width:100%;margin-top:8px" onclick="doGuest()">👤 Main sebagai Guest</button>
   </div>
 </div>
 
-<!-- TOP -->
 <div id="topBar" class="hide">
-  <div class="row">
-    <button class="icon-btn" onclick="toggleDrawer()">☰</button>
-    <span class="logo" id="topTitle">Teratas</span>
-  </div>
-  <div class="row">
-    <button class="icon-btn" onclick="focusSearch()">🔍</button>
-    <span class="pill">⬡ <span id="rx" class="rox">0</span></span>
-  </div>
+  <div class="row"><button class="icon-btn" onclick="toggleDrawer()">☰</button><span class="logo" id="topTitle">Teratas</span></div>
+  <div class="row"><button class="icon-btn" onclick="focusSearch()">🔍</button><span class="pill">⬡ <span id="rx" class="rox">0</span></span></div>
 </div>
 
-<!-- MAIN -->
 <div id="main" class="hide">
-
   <div id="vHome">
-    <div class="chips">
-      <div class="chip">Ponsel Standar ▾</div>
-      <div class="chip">Indonesia ▾</div>
-    </div>
-    <div class="card row" style="margin:6px 12px">
-      <input id="searchGame" placeholder="Cari game atau pembuat..." style="flex:1" oninput="renderGames()">
-      <button class="btn green sm" onclick="openPublishModal()">+ Publish</button>
-    </div>
+    <div class="card row" style="margin:6px 12px"><input id="searchGame" placeholder="Cari game..." style="flex:1" oninput="renderGames()"><button class="btn green sm" onclick="openPublishModal()">+ Publish</button></div>
     <div class="sec-title"><span>👥 Teman</span><span class="muted" id="friendCountLabel">0</span></div>
     <div class="friend-scroll" id="homeFriends"></div>
-    <div class="sec-title"><span>Tren Teratas ›</span></div>
+    <div class="sec-title"><span>Tren Teratas</span></div>
     <div class="hscroll" id="trendRow"></div>
     <div class="sec-title"><span>Paling Banyak Dimainkan</span></div>
     <div class="grid2" id="gameList"></div>
@@ -197,33 +136,15 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
     <img id="dThumb">
     <h2 id="dName">-</h2>
     <div class="muted" id="dCreator">-</div>
-    <div class="stat-row">
-      <div class="stat" id="dRating">👍 0%</div>
-      <div class="stat" id="dActive">👥 0 aktif</div>
-      <div class="stat" id="dVisits">👁 0 kunjungan</div>
-    </div>
-    <h3 style="margin:10px 0 4px">Deskripsi</h3>
-    <div id="dDesc" style="font-size:13px;color:#cfd6e6"></div>
-    <h3 style="margin:12px 0 4px">Info</h3>
-    <div class="card" style="margin:0;font-size:12px;line-height:1.8" id="dInfo"></div>
-    <div class="row" style="margin-top:10px;gap:8px">
-      <button class="btn gold sm" style="flex:1" onclick="promoteGame()">🚀 Promosi Bot</button>
-      <button class="btn gray sm" style="flex:1" onclick="findServer()">🔄 Cari Server</button>
-    </div>
+    <div class="stat-row"><div class="stat" id="dRating">👍 0%</div><div class="stat" id="dActive">👥 0 aktif</div><div class="stat" id="dVisits">👁 0 kunjungan</div></div>
+    <h3 style="margin:10px 0 4px">Deskripsi</h3><div id="dDesc" style="font-size:13px;color:#cfd6e6"></div>
+    <div class="row" style="margin-top:10px;gap:8px"><button class="btn gold sm" style="flex:1" onclick="promoteGame()">🚀 Promosi Bot</button><button class="btn gray sm" style="flex:1" onclick="findServer()">🔄 Cari Server</button></div>
   </div>
 
   <div id="vAvatar" class="hide">
     <div id="avCanvasWrap">
-      <div class="corner-left" onclick="resetAvatarView()">🧍<br><span style="font-size:10px">⟲</span></div>
-      <div class="top-tabs">
-        <button class="on" id="avTabMarket" onclick="avTab('market')">Marketplace</button>
-        <button id="avTabCustom" onclick="avTab('custom')">Kustomisasi</button>
-      </div>
+      <div class="top-tabs"><button class="on" id="avTabMarket" onclick="avTab('market')">Marketplace</button><button id="avTabCustom" onclick="avTab('custom')">Kustomisasi</button></div>
       <canvas id="avc"></canvas>
-    </div>
-    <div class="row between" style="padding:0 12px">
-      <span style="font-weight:bold" id="avSectionTitle">Aksesori</span>
-      <span class="muted">Drag avatar untuk putar</span>
     </div>
     <div class="slots">
       <div class="slot on" onclick="setSlot('Kepala')"><div class="box">🎩</div>Kepala</div>
@@ -235,34 +156,14 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
   </div>
 
   <div id="vChat" class="hide">
-    <div class="card">
-      <h3 style="margin:0 0 8px">👥 Teman & Pesan</h3>
-      <div class="row" style="margin-bottom:8px">
-        <input id="friendName" placeholder="Tambah teman (nama akun)" style="flex:1">
-        <button class="btn blue sm" onclick="addFriend()">➕</button>
-      </div>
-      <div id="notifList"></div>
-      <div id="friendList" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 8px">💬 Chat Publik</h3>
-      <div id="pubChatBox" style="height:160px;overflow-y:auto;background:#0f1218;border-radius:10px;padding:8px;font-size:13px;margin-bottom:8px"></div>
-      <div class="row">
-        <input id="pubChatInput" placeholder="Ketik pesan..." style="flex:1" onkeydown="if(event.key==='Enter')sendPubChat()">
-        <button class="btn blue sm" onclick="sendPubChat()">Kirim</button>
-      </div>
-    </div>
+    <div class="card"><h3 style="margin:0 0 8px">👥 Teman</h3><div class="row" style="margin-bottom:8px"><input id="friendName" placeholder="Nama teman" style="flex:1"><button class="btn blue sm" onclick="addFriend()">➕</button></div><div id="notifList"></div><div id="friendList" style="margin-top:8px"></div></div>
   </div>
-
 </div>
 
-<div id="playBar" class="hide">
-  <button class="btn play-big" onclick="playSelected()">▶</button>
-</div>
+<div id="playBar" class="hide"><button class="btn play-big" onclick="playSelected()">▶ Play</button></div>
 
 <div id="nav" class="hide">
   <button class="on" id="navHome" onclick="go('home')"><span class="ic">🏠</span>Beranda</button>
-  <button id="navTrend" onclick="go('home')"><span class="ic">📊</span>Teratas</button>
   <button id="navAv" onclick="go('avatar')"><span class="ic">🧍</span>Avatar</button>
   <button id="navChat" onclick="go('chat')"><span class="ic">💬</span>Chat</button>
   <button id="navStudio" onclick="openStudio()"><span class="ic">🛠</span>Buat</button>
@@ -270,81 +171,37 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 
 <div id="drawer" onclick="if(event.target===this)toggleDrawer()">
   <div id="drawerPanel">
-    <div class="dr-user">
-      <div class="dr-ava" id="drAva">R</div>
-      <div>
-        <div style="font-weight:bold" id="drName">-</div>
-        <div class="muted" id="drUser">@-</div>
-      </div>
-    </div>
-    <div class="card between" style="margin:0 0 10px">
-      <span>⬡ <b id="drRx">0</b></span>
-      <button class="btn gray sm" onclick="openRoxutModal()">+ Dapat Roxut</button>
-    </div>
+    <div class="dr-user"><div class="dr-ava" id="drAva">R</div><div><div style="font-weight:bold" id="drName">-</div><div class="muted" id="drUser">@-</div></div></div>
+    <div class="card between" style="margin:0 0 10px"><span>⬡ <b id="drRx">0</b></span><button class="btn gray sm" onclick="openRoxutModal()">+ Roxut</button></div>
     <div class="dr-menu">
       <div onclick="go('home');toggleDrawer()">🔖 Favorit</div>
       <div onclick="go('chat');toggleDrawer()">👥 Teman <span class="badge" id="drFriendCount">0</span></div>
       <div onclick="go('avatar');toggleDrawer()">🎒 Inventaris</div>
       <div onclick="openProfileModal()">👤 Edit Profil</div>
-      <div onclick="openRoxutModal()">⬡ Beli / Upload Iklan</div>
       <div onclick="doLogout()">🚪 Log out</div>
     </div>
   </div>
 </div>
 
-<div id="modal" onclick="if(event.target===this)closeModal()">
-  <div id="modalBox"></div>
-</div>
-
-<div id="ov">
-  <div id="adv">IKLAN ROXBOX</div>
-  <h2 id="cd" style="margin:12px">Sisa 10 dtk</h2>
-  <button class="btn red" onclick="skipAd()">✖ Skip (Gagal dapat Roxut)</button>
-</div>
+<div id="modal" onclick="if(event.target===this)closeModal()"><div id="modalBox"></div></div>
+<div id="ov"><div id="adv">IKLAN</div><h2 id="cd"></h2><button class="btn red" onclick="skipAd()">✖ Skip</button></div>
 
 <div id="vGame" class="hide">
   <canvas id="gc"></canvas>
   <div id="gameUI">
-    <div id="gTop">
-      <button class="btn gray sm" onclick="stopGame()">← Keluar</button>
-      <button class="btn gray sm" onclick="resetChar()">⟲ Reset</button>
-    </div>
-    <div id="chatWrap">
-      <div id="chatBox"></div>
-      <input id="chatInput" placeholder="Chat game..." onkeydown="if(event.key==='Enter')sendGameChat()">
-    </div>
-    <div id="joy"><div id="knob"></div></div>
-    <button id="bJ">⤒</button>
+    <div id="gTop"><button class="btn gray sm" onclick="stopGame()">← Keluar</button><button class="btn gray sm" onclick="resetChar()">⟲ Reset</button></div>
+    <div id="chatWrap"><div id="chatBox"></div><input id="chatInput" placeholder="Chat..." onkeydown="if(event.key==='Enter')sendGameChat()"></div>
+    <div id="joy"><div id="knob"></div></div><button id="bJ">⤒</button>
   </div>
 </div>
 
 <div id="vStudio" class="hide">
-  <div id="stTop">
-    <button onclick="closeStudio()">← Keluar</button>
-    <button onclick="stSaveMap()">Simpan</button>
-    <button onclick="openPublishModal()">🚀 Publish Game</button>
-    <button onclick="openPublishItemModal()">🧢 Publish Item</button>
-  </div>
-  <div id="stTool">
-    <button onclick="stTool('select')">🖱<br>Select</button>
-    <button onclick="stTool('move')">✥<br>Move</button>
-    <button onclick="stTool('scale')">⤢<br>Scale</button>
-    <button onclick="stTool('rotate')">↻<br>Rotate</button>
-    <button onclick="addStPart('box')">🧊<br>Part</button>
-    <button onclick="addStPart('sphere')">⚪<br>Bola</button>
-    <button onclick="addStPart('floor')">🟩<br>Lantai</button>
-    <button onclick="addStPart('spawn')">🌱<br>Spawn</button>
-  </div>
+  <div id="stTop"><button onclick="closeStudio()">← Keluar</button><button onclick="stSaveMap()">Simpan</button><button onclick="openPublishModal()">🚀 Publish</button><button onclick="openPublishItemModal()">🧢 Item</button></div>
+  <div id="stTool"><button onclick="addStPart('box')">🧊 Part</button><button onclick="addStPart('sphere')">⚪ Bola</button><button onclick="addStPart('floor')">🟩 Lantai</button><button onclick="addStPart('spawn')">🌱 Spawn</button></div>
   <div id="stBody">
-    <div id="stLeft">
-      <div style="font-size:11px;color:#8b93a7;margin-bottom:4px">Explorer</div>
-      <div id="stExplorer"></div>
-    </div>
+    <div id="stLeft"><div id="stExplorer"></div></div>
     <div id="stCenter"><canvas id="stc"></canvas></div>
-    <div id="stRight">
-      <div style="font-size:11px;color:#8b93a7;margin-bottom:4px">Properties</div>
-      <div id="stProps"><span class="muted">Pilih part</span></div>
-    </div>
+    <div id="stRight"><div id="stProps"></div></div>
   </div>
 </div>
 
@@ -353,458 +210,8 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-  const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let app,auth,db,currentUser=null,userData=null,gamesCache={},selectedGameId=null,selectedServer="main",tabGame="home",adT=null,adSkip=false,friendData={},reqData={},onlineMap={};
-const toEmail=n=>n.toLowerCase().replace(/[^a-z0-9]/g,"")+"@roxbox.app";
-const DEF_THUMB="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><rect width='320' height='180' fill='#162033'/><text x='160' y='98' fill='#8ff3ff' font-size='22' font-weight='bold' text-anchor='middle'>ROXBOX</text></svg>`);
-function say(t){let e=document.createElement("div");e.style.cssText="position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#2f6bff;padding:8px 14px;border-radius:20px;z-index:999;font-size:13px";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500);}
-function focusSearch(){go('home');const s=$("searchGame");if(s){s.focus();s.scrollIntoView({behavior:"smooth"});}}
-
-function initFirebase(){
- app=firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database();
- auth.onAuthStateChanged(async u=>{
-  if(u){currentUser=u;
-   const snap=await db.ref("users/"+u.uid).get();
-   if(snap.exists())userData=snap.val();
-   else{userData={name:"Player"+Math.floor(Math.random()*999),username:"user"+Math.floor(Math.random()*9999),gender:"L",rx:150,own:["rambut"],wear:["rambut"],bio:"",verified:false,accType:u.isAnonymous?"guest":"email",created:Date.now()};await db.ref("users/"+u.uid).set(userData);}
-   $("loginScreen").classList.add("hide");$("topBar").classList.remove("hide");$("main").classList.remove("hide");$("nav").classList.remove("hide");
-   refreshUI();loadFriends();loadPubChat();seedBaseplate();renderGames();
-   if(typeof setupAvatar3D==="function")setupAvatar3D();
-  }else{currentUser=null;$("loginScreen").classList.remove("hide");$("topBar").classList.add("hide");$("main").classList.add("hide");$("nav").classList.add("hide");}
- });
-}
-function showAuth(t){$("tabLogin").classList.toggle("on",t==="login");$("tabReg").classList.toggle("on",t==="reg");$("loginForm").classList.toggle("hide",t!=="login");$("regForm").classList.toggle("hide",t!=="reg");}
-async function doLogin(){const nm=$("liName").value.trim(),pw=$("liPass").value;if(!nm||!pw)return alert("Isi nama & password");try{await auth.signInWithEmailAndPassword(toEmail(nm),pw)}catch(e){alert("Gagal masuk: "+e.message)}}
-async function doRegister(){const nm=$("rgName").value.trim(),pw=$("rgPass").value,gd=$("rgGender").value;if(!nm||pw.length<6)return alert("Nama & password min 6");try{const cred=await auth.createUserWithEmailAndPassword(toEmail(nm),pw);await db.ref("users/"+cred.user.uid).set({name:nm,username:nm.toLowerCase()+Math.floor(Math.random()*99),gender:gd,rx:150,own:["rambut"],wear:["rambut"],bio:"",verified:false,accType:"email",created:Date.now()});}catch(e){alert("Gagal daftar: "+e.message)}}
-async function doGuest(){try{const cred=await auth.signInAnonymously();const nm="Guest"+Math.floor(Math.random()*9999);await db.ref("users/"+cred.user.uid).set({name:nm,username:"guest"+Math.floor(Math.random()*9999),gender:"L",rx:100,own:["rambut"],wear:["rambut"],bio:"",verified:false,accType:"guest",created:Date.now()});}catch(e){alert("Guest gagal: "+e.message)}}
-function doLogout(){if(auth)auth.signOut();toggleDrawer();}
-function saveUser(){if(currentUser)db.ref("users/"+currentUser.uid).update(userData);}
-function refreshUI(){
- if(!userData)return;
- $("rx").textContent=userData.rx||0;$("drRx").textContent=userData.rx||0;
- $("drName").innerHTML=esc(userData.name||"Player")+(userData.verified?' <span class="verified">✔</span>':"");
- $("drUser").textContent="@"+(userData.username||"user");
- $("drAva").textContent=(userData.name||"R").slice(0,1).toUpperCase();
- $("drFriendCount").textContent=Object.keys(friendData||{}).length;
- $("friendCountLabel").textContent=Object.keys(friendData||{}).length+" teman";
-}
-function toggleDrawer(){$("drawer").classList.toggle("on");refreshUI();}
-function closeModal(){$("modal").classList.remove("on");}
-function openModal(html){$("modalBox").innerHTML=html;$("modal").classList.add("on");}
-function go(view){
- ["vHome","vDetail","vAvatar","vChat"].forEach(id=>$(id)&&$(id).classList.add("hide"));
- $("playBar").classList.add("hide");
- if(view==="home"){$("vHome").classList.remove("hide");$("topTitle").textContent="Teratas";}
- if(view==="detail"){$("vDetail").classList.remove("hide");$("topTitle").textContent="Detail";$("playBar").classList.remove("hide");}
- if(view==="avatar"){$("vAvatar").classList.remove("hide");$("topTitle").textContent="Avatar";if(typeof drawAvatarFrame==="function")drawAvatarFrame();}
- if(view==="chat"){$("vChat").classList.remove("hide");$("topTitle").textContent="Chat";}
- $("navHome").classList.toggle("on",view==="home");$("navAv").classList.toggle("on",view==="avatar");$("navChat").classList.toggle("on",view==="chat");
- tabGame=view;
-}
-
-// ==== 1 GAME BAWAAN SAJA: BASEPLATE ====
-function seedBaseplate(){
- db.ref("games").once("value").then(s=>{
-  if(s.exists())return;
-  db.ref("games/g_base").set({
-   name:"Baseplate",desc:"Map kosong, bebas bangun dan jalan-jalan.",thumb:DEF_THUMB,
-   creator:"system",creatorName:"RoxBox",creatorVerified:false,rating:80,active:1,visits:0,
-   genre:"Sandbox",created:"1/1/2025",updated:"1/1/2025",maxPlayers:12,
-   servers:{main:{players:0}},map:[]
-  });
- });
-}
-function fmtNum(n){n=n||0;if(n>=1000)return (n/1000).toFixed(1)+"rb";return n;}
-function renderGames(){
- db.ref("games").once("value").then(s=>{
-  gamesCache=s.val()||{};
-  const q=($("searchGame")?.value||"").toLowerCase();
-  const keys=Object.keys(gamesCache).filter(k=>{
-   const g=gamesCache[k];return !q||(g.name||"").toLowerCase().includes(q)||(g.creatorName||"").toLowerCase().includes(q);
-  }).sort((a,b)=>(gamesCache[b].visits||0)-(gamesCache[a].visits||0));
-  const trend=$("trendRow");
-  if(trend)trend.innerHTML=keys.slice(0,5).map(k=>{const g=gamesCache[k];return `<div class="gcard" onclick="openGameDetail('${k}')"><img src="${g.thumb||DEF_THUMB}"><div class="gt">${esc(g.name)}</div><div class="gm">👍 ${g.rating||80}% · 👤 ${fmtNum(g.active||0)}</div></div>`;}).join("")||"<div class='muted'>Belum ada game</div>";
-  const list=$("gameList");
-  if(list)list.innerHTML=keys.map(k=>{const g=gamesCache[k];return `<div style="cursor:pointer" onclick="openGameDetail('${k}')"><img src="${g.thumb||DEF_THUMB}" style="width:100%;height:95px;object-fit:cover;border-radius:12px;background:#1b2436"><div style="font-size:12px;font-weight:bold;margin-top:5px">${esc(g.name)}</div><div class="muted">👍 ${g.rating||80}% · 👤 ${fmtNum(g.active||0)}</div></div>`;}).join("")||"<div class='muted'>Belum ada game</div>";
- });
-}
-function openGameDetail(gid){
- selectedGameId=gid;
- db.ref("games/"+gid).once("value").then(s=>{
-  const g=s.val();if(!g)return;
-  $("dThumb").src=g.thumb||DEF_THUMB;$("dName").textContent=g.name||"Untitled";
-  $("dCreator").innerHTML="👤 "+esc(g.creatorName||"RoxBox")+(g.creatorVerified?' <span class="verified">✔</span>':"")+" · Kedewasaan: Terbatas";
-  $("dRating").textContent="👍 "+(g.rating||80)+"%";$("dActive").textContent="👥 "+fmtNum(g.active||0)+" aktif";$("dVisits").textContent="👁 "+fmtNum(g.visits||0)+" kunjungan";
-  $("dDesc").textContent=g.desc||"Tidak ada deskripsi.";
-  $("dInfo").innerHTML=`<div class="between"><span>Kunjungan</span><b>${fmtNum(g.visits||0)}</b></div><div class="between"><span>Pengembang</span><b>${esc(g.creatorName||"RoxBox")} ›</b></div><div class="between"><span>Ukuran Server</span><b>${g.maxPlayers||10}</b></div><div class="between"><span>Genre</span><b>${esc(g.genre||"Sandbox")}</b></div>`;
-  go("detail");
- });
-}
-function playSelected(){
- if(!selectedGameId)return say("Pilih game dulu");
- selectedServer="main";
- db.ref("games/"+selectedGameId+"/visits").transaction(v=>(v||0)+1);
- if(typeof enterGame3D==="function")enterGame3D(selectedGameId,selectedServer);
-}
-function findServer(){if(!selectedGameId)return say("Pilih game");selectedServer="main";say("Server: main");}
-function promoteGame(){
- if(!selectedGameId)return say("Pilih game dulu");
- const cost=100;if((userData.rx||0)<cost)return say("Roxut kurang");
- db.ref("games/"+selectedGameId).once("value").then(s=>{
-  const g=s.val();if(!g)return;userData.rx-=cost;saveUser();refreshUI();
-  const names=["Budi","Andi","Siti","Rina","Joko","Dewi"];const now=Date.now(),exp=now+180000;const updates={};
-  for(let i=0;i<6;i++){const bid="bot_"+now+"_"+i;updates["online/"+bid]={name:names[i],game:selectedGameId,server:selectedServer,x:(Math.random()-.5)*18,y:0,z:(Math.random()-.5)*18,rot:Math.random()*6,isBot:true,expires:exp};}
-  updates["games/"+selectedGameId+"/active"]=(g.active||0)+6;
-  db.ref().update(updates).then(()=>say("🚀 6 bot masuk 3 menit"));
- });
-}
-function openPublishModal(){
- openModal(`<h3 style="margin:0 0 8px">🚀 Publish Game</h3><input id="pubName" placeholder="Nama Game" style="width:100%;margin-bottom:6px"><textarea id="pubDesc" placeholder="Deskripsi" style="width:100%;height:60px;margin-bottom:6px"></textarea><input type="file" id="pubThumb" accept="image/*" style="width:100%;margin-bottom:8px"><div class="row"><button class="btn blue" style="flex:1" onclick="doPublishGame()">Publish</button><button class="btn gray" onclick="closeModal()">Batal</button></div>`);
-}
-function doPublishGame(){
- const nm=$("pubName").value.trim(),desc=$("pubDesc").value.trim(),f=$("pubThumb").files[0];
- if(!nm)return say("Isi nama game");
- const finish=th=>{
-  const gid="g"+Date.now();
-  db.ref("games/"+gid).set({name:nm,desc,thumb:th||DEF_THUMB,creator:currentUser.uid,creatorName:userData.name,creatorVerified:!!userData.verified,rating:80,active:1,visits:0,genre:"Sandbox",created:new Date().toLocaleDateString("en-US"),updated:new Date().toLocaleDateString("en-US"),maxPlayers:10,servers:{main:{players:1}},map:(typeof getStudioMap==="function"?getStudioMap():[])}).then(()=>{closeModal();say("Game dipublish!");renderGames();go("home");});
- };
- if(f){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=320;c.height=180;c.getContext("2d").drawImage(img,0,0,320,180);finish(c.toDataURL("image/jpeg",.7));};img.src=r.result;};r.readAsDataURL(f);}else finish("");
-}
-
-// ==== TEMAN (ala Roblox, tanpa bot) ====
-function addFriend(){
- const nm=$("friendName").value.trim();if(!nm)return say("Ketik nama");
- db.ref("users").orderByChild("name").equalTo(nm).once("value").then(s=>{
-  if(!s.exists())return say("User tidak ditemukan");
-  let tid=null;s.forEach(c=>{if(c.key!==currentUser.uid)tid=c.key;});
-  if(!tid)return say("Itu nama sendiri");
-  db.ref("friendReq/"+tid+"/"+currentUser.uid).set({name:userData.name,username:userData.username,ts:Date.now()});
-  $("friendName").value="";say("Permintaan terkirim");
- });
-}
-function loadFriends(){
- db.ref("friendReq/"+currentUser.uid).on("value",s=>{reqData=s.val()||{};renderReq();});
- db.ref("users/"+currentUser.uid+"/friends").on("value",s=>{friendData=s.val()||{};renderFriends();refreshUI();renderHomeFriends();});
- db.ref("online").on("value",s=>{onlineMap=s.val()||{};renderFriends();renderHomeFriends();});
-}
-function renderReq(){
- const el=$("notifList");if(!el)return;const k=Object.keys(reqData);
- el.innerHTML=k.length?"<b style='font-size:12px'>Permintaan Teman</b>"+k.map(uid=>`<div class="between" style="padding:6px 0"><span>${esc(reqData[uid].name)}</span><span><button class="btn green sm" onclick="accFriend('${uid}','${esc(reqData[uid].name)}')">✔</button> <button class="btn red sm" onclick="db.ref('friendReq/${currentUser.uid}/${uid}').remove()">✖</button></span></div>`).join(""):"";
-}
-function accFriend(uid,nm){
- db.ref("users/"+currentUser.uid+"/friends/"+uid).set({name:nm});
- db.ref("users/"+uid+"/friends/"+currentUser.uid).set({name:userData.name});
- db.ref("friendReq/"+currentUser.uid+"/"+uid).remove();say("Berteman dengan "+nm);
-}
-function renderFriends(){
- const el=$("friendList");if(!el)return;const k=Object.keys(friendData);
- el.innerHTML=k.length?k.map(uid=>{
-  const f=friendData[uid],on=onlineMap[uid];
-  return `<div class="between" style="padding:8px 0;border-bottom:1px solid #222736"><span>${esc(f.name)}<br><small class="muted">${on?"● Main: "+(on.gameName||"Baseplate"):"○ Offline"}</small></span><span>${on?`<button class="btn green sm" onclick="joinFriendGame('${uid}')">Join</button>`:""} <button class="btn gray sm" onclick="openOtherProfile('${uid}')">Profil</button></span></div>`;
- }).join(""):"<div class='muted'>Belum ada teman. Tambah di atas.</div>";
-}
-function renderHomeFriends(){
- const el=$("homeFriends");if(!el)return;
- const k=Object.keys(friendData);
- let html=`<div class="f-circle" onclick="go('chat')"><div class="f-ava">➕</div><div class="f-name">Tambah</div><div class="f-playing">Teman</div></div>`;
- html+=k.map(uid=>{
-  const f=friendData[uid],on=onlineMap[uid];
-  return `<div class="f-circle" onclick="openOtherProfile('${uid}')"><div class="f-ava" style="position:relative">${esc((f.name||"?").slice(0,1).toUpperCase())}${on?'<span class="f-online"></span>':""}</div><div class="f-name">${esc(f.name)}</div><div class="f-playing">${on?"Main: "+(on.gameName||"Baseplate"):"Offline"}</div></div>`;
- }).join("");
- el.innerHTML=html;
-}
-function openOtherProfile(uid){
- db.ref("users/"+uid).once("value").then(s=>{
-  const u=s.val();if(!u)return say("User tidak ada");
-  const on=onlineMap[uid];
-  openModal(`
-   <div style="text-align:center">
-    <div class="dr-ava" style="margin:0 auto 8px;width:70px;height:70px;font-size:28px;border-radius:50%">${esc((u.name||"?").slice(0,1).toUpperCase())}</div>
-    <h3 style="margin:0">${esc(u.name||"Player")}${u.verified?' <span class="verified">✔</span>':""}</h3>
-    <div class="muted">@${esc(u.username||"user")}</div>
-    <div class="muted" style="margin-top:6px">${esc(u.bio||"Tidak ada bio.")}</div>
-    <div style="margin-top:10px">${on?"● Sedang main: "+(on.gameName||"Baseplate"):"○ Offline"}</div>
-    <div class="row" style="margin-top:12px">
-     ${on?`<button class="btn green" style="flex:1" onclick="closeModal();joinFriendGame('${uid}')">Join Game</button>`:""}
-     <button class="btn gray" style="flex:1" onclick="closeModal()">Tutup</button>
-    </div>
-   </div>`);
- });
-}
-function joinFriendGame(uid){
- const o=onlineMap[uid];if(!o)return say("Offline");
- selectedGameId=o.game||"g_base";
- go("detail");openGameDetail(selectedGameId);setTimeout(playSelected,400);
-}
-function loadPubChat(){
- db.ref("chat_public").limitToLast(30).on("child_added",s=>{
-  const d=s.val(),box=$("pubChatBox");if(!box)return;
-  const div=document.createElement("div");div.style.marginBottom="4px";
-  div.innerHTML=`<b style="color:${d.name===userData.name?'#8ff3ff':'#fff'}">${esc(d.name)}:</b> ${esc(d.msg)}`;
-  box.appendChild(div);box.scrollTop=99999;
- });
-}
-function sendPubChat(){const v=$("pubChatInput").value.trim();if(!v)return;db.ref("chat_public").push({name:userData.name,msg:v,ts:Date.now()});$("pubChatInput").value="";}
-
-// ==== PROFIL & ROXUT ====
-function openProfileModal(){
- openModal(`<h3 style="margin:0 0 8px">👤 Edit Profil</h3><label class="muted">Nama</label><input id="pfName" value="${esc(userData.name)}" style="width:100%;margin-bottom:8px"><label class="muted">Username</label><input id="pfUser" value="${esc(userData.username||"")}" style="width:100%;margin-bottom:8px"><label class="muted">Bio</label><textarea id="pfBio" style="width:100%;height:60px;margin-bottom:8px">${esc(userData.bio||"")}</textarea><div class="row"><button class="btn blue" style="flex:1" onclick="saveProfile()">Simpan</button><button class="btn gray" onclick="closeModal()">Batal</button></div>`);
-}
-function saveProfile(){userData.name=$("pfName").value.trim()||userData.name;userData.username=$("pfUser").value.trim()||userData.username;userData.bio=$("pfBio").value.trim();saveUser();refreshUI();closeModal();say("Profil disimpan!");}
-function openRoxutModal(){
- openModal(`<h3 style="margin:0 0 8px">⬡ Dapat Roxut</h3><p class="muted">1 Roxut = 1 detik iklan.</p><input id="rxWant" type="number" value="10" min="1" style="width:100%;margin-bottom:8px"><button class="btn blue" style="width:100%;margin-bottom:10px" onclick="startAd()">🎬 Tonton Iklan</button><hr style="border-color:#262b38"><h4 style="margin:8px 0 6px">🎥 Upload Iklan</h4><input type="file" id="adFile" accept="video/*,image/*" style="width:100%;margin-bottom:6px"><button class="btn green sm" style="width:100%;margin-bottom:8px" onclick="uploadCustomAd()">Upload</button><div id="adList"></div>`);
- loadAdList();
-}
-function startAd(){
- const want=Math.max(1,parseInt($("rxWant").value)||10);closeModal();adSkip=false;
- const sec=Math.max(5,want);
- db.ref("ads").once("value").then(s=>{
-  const ads=s.val()?Object.values(s.val()):[];const adv=$("adv");adv.innerHTML="IKLAN ROXBOX";
-  if(ads.length){const a=ads[Math.floor(Math.random()*ads.length)];if(a.url)adv.innerHTML=a.isVideo?`<video src="${a.url}" autoplay loop muted playsinline></video>`:`<img src="${a.url}" style="max-width:100%;max-height:50vh;border-radius:12px">`;}
-  let t=sec;$("ov").classList.add("on");$("cd").textContent="Sisa "+t+" dtk";clearInterval(adT);
-  adT=setInterval(()=>{t--;$("cd").textContent="Sisa "+t+" dtk";if(t<=0){clearInterval(adT);$("ov").classList.remove("on");adv.innerHTML="";if(!adSkip){userData.rx+=want;saveUser();refreshUI();say("+"+want+" Roxut!");}else say("Skip gagal");}},1000);
- });
-}
-function skipAd(){adSkip=true;clearInterval(adT);$("ov").classList.remove("on");say("Skip! Gagal dapat Roxut");}
-function uploadCustomAd(){const f=$("adFile").files[0];if(!f)return say("Pilih file");if(f.size>4e6)return say("Maks 4MB");const r=new FileReader();r.onload=()=>{db.ref("ads").push({url:r.result,name:f.name,isVideo:f.type.startsWith("video"),ts:Date.now()}).then(()=>{say("Iklan diupload");loadAdList();});};r.readAsDataURL(f);}
-function loadAdList(){db.ref("ads").once("value").then(s=>{const d=s.val()||{},el=$("adList");if(!el)return;el.innerHTML=Object.keys(d).map(k=>`<div class="between" style="font-size:12px;padding:4px 0"><span>🎬 ${esc(d[k].name)}</span><button class="btn red sm" onclick="db.ref('ads/${k}').remove().then(loadAdList)">Hapus</button></div>`).join("")||"<span class='muted'>Belum ada iklan.</span>";});}
-initFirebase();
-// === AKHIR BAGIAN 2 ===
-  // ===== AVATAR 3D (blocky seperti gambar terakhir, background terang, bisa muter) =====
-let avR,avS,avC,avG,avAngle=0,avDrag=false,avLastX=0;
-const AV_ITEMS=[
- {id:"rambut",n:"Rambut Biru",p:20,slot:"Kepala"},
- {id:"topi",n:"Topi Merah",p:30,slot:"Kepala"},
- {id:"tanduk",n:"Tanduk",p:40,slot:"Kepala"},
- {id:"mahkota",n:"Mahkota",p:100,slot:"Kepala"},
- {id:"kacamata",n:"Kacamata",p:25,slot:"Wajah"},
- {id:"sayap",n:"Sayap Ungu",p:80,slot:"Belakang"},
- {id:"tas",n:"Tas Stroberi",p:50,slot:"Pinggang"},
- {id:"baju1",n:"Baju Pink",p:35,slot:"Pinggang",shirt:1},
- {id:"baju2",n:"Baju Hijau",p:35,slot:"Pinggang",shirt:1}
-];
-let avSlot="Kepala";
-function setupAvatar3D(){
- const c=$("avc");if(!c||typeof THREE==="undefined")return;
- avR=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
- avR.setPixelRatio(Math.min(devicePixelRatio,2));
- avS=new THREE.Scene();
- avC=new THREE.PerspectiveCamera(40,1,.1,100);avC.position.set(0,2.6,9.5);avC.lookAt(0,2.4,0);
- avS.add(new THREE.AmbientLight(0xffffff,.9));
- const d1=new THREE.DirectionalLight(0xffffff,1);d1.position.set(4,8,6);avS.add(d1);
- // lantai bayangan
- const disc=new THREE.Mesh(new THREE.CircleGeometry(2.2,32),new THREE.MeshBasicMaterial({color:0x556677,transparent:true,opacity:.35}));
- disc.rotation.x=-Math.PI/2;disc.position.y=0.01;avS.add(disc);
- c.onpointerdown=e=>{avDrag=true;avLastX=e.clientX;c.setPointerCapture(e.pointerId)};
- c.onpointermove=e=>{if(!avDrag)return;avAngle+=(e.clientX-avLastX)*.012;avLastX=e.clientX;if(avG)avG.rotation.y=avAngle};
- c.onpointerup=c.onpointercancel=()=>avDrag=false;
- buildAvatarMesh();renderShop();resizeAv();window.addEventListener("resize",resizeAv);
-}
-function resizeAv(){if(!avR)return;const w=$("avCanvasWrap").clientWidth,h=$("avCanvasWrap").clientHeight;avR.setSize(w,h,false);avC.aspect=w/h;avC.updateProjectionMatrix();}
-function amat(c){return new THREE.MeshPhongMaterial({color:c,shininess:40})}
-function abox(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),amat(c));m.position.set(x,y,z);return m}
-function buildAvatarMesh(){
- if(!avS)return;if(avG)avS.remove(avG);
- const w=userData.wear||[],g=new THREE.Group(),add=(...a)=>a.forEach(m=>g.add(m));
- const skin=userData.gender==="P"?0xffd8c2:0xf5cd98;
- const shirt=w.includes("baju1")?0xff8cc4:w.includes("baju2")?0x3cb371:0xff7ab8;
- const pants=0x2a4bd8;
- // kepala kotak + mata
- add(abox(1.2,1.2,1.2,skin,0,3.8,0),abox(1.55,1.75,.85,shirt,0,2.25,0),
-  abox(.6,1.7,.6,skin,-1.08,3.1,0),abox(.6,1.7,.6,skin,1.08,3.1,0),
-  abox(.68,1.5,.68,pants,-.42,1.3,0),abox(.68,1.5,.68,pants,.42,1.3,0));
- add(abox(.16,.22,.05,0,-.26,3.86,.61),abox(.16,.22,.05,0,.26,3.86,.61));
- if(w.includes("rambut"))add(abox(1.3,.35,1.3,0x2a4bd8,0,4.45,0),abox(1.3,.75,.3,0x2a4bd8,0,4.0,-.55));
- if(w.includes("topi"))add(abox(1.4,.25,1.4,0xdd2222,0,4.48,0),abox(.9,.35,.9,0xdd2222,0,4.75,0));
- if(w.includes("kacamata"))add(abox(1.28,.25,.08,0x111111,0,3.86,.66));
- if(w.includes("mahkota"))add(abox(1.2,.3,1.2,0xffd700,0,4.48,0));
- if(w.includes("sayap")){const a=abox(.1,1.8,1.1,0xb04bff,-1.3,2.6,-.7),b=abox(.1,1.8,1.1,0xb04bff,1.3,2.6,-.7);a.rotation.z=.4;b.rotation.z=-.4;add(a,b);}
- if(w.includes("tas"))add(abox(.5,.5,.28,0xee3344,.75,1.6,.58));
- g.rotation.y=avAngle;avG=g;avS.add(g);
-}
-function drawAvatarFrame(){
- if(!avR||!avG||tabGame!=="avatar")return;
- if(!avDrag)avAngle+=.008;
- avG.rotation.y=avAngle;avG.position.y=Math.sin(Date.now()/700)*.05;
- avR.render(avS,avC);requestAnimationFrame(drawAvatarFrame);
-}
-function resetAvatarView(){avAngle=0;if(avG)avG.rotation.y=0;}
-function avTab(t){$("avTabMarket").classList.toggle("on",t==="market");$("avTabCustom").classList.toggle("on",t==="custom");}
-function setSlot(s){avSlot=s;document.querySelectorAll(".slot").forEach(el=>el.classList.toggle("on",el.textContent.includes(s)));$("avSectionTitle").textContent=s;renderShop();}
-function renderShop(){
- const el=$("shop");if(!el)return;
- const list=AV_ITEMS.filter(i=>i.slot===avSlot);
- el.innerHTML=list.map(i=>{const o=(userData.own||[]).includes(i.id),w=(userData.wear||[]).includes(i.id);
-  return `<div class="item-box"><div class="ic">${i.id==="rambut"?"💙":i.id==="topi"?"🧢":i.id==="tanduk"?"😈":i.id==="mahkota"?"👑":i.id==="kacamata"?"🕶":i.id==="sayap"?"🦋":i.id==="tas"?"🍓":"👕"}</div>${esc(i.n)}<br>${o?"✓":"⬡ "+i.p}<br><button class="btn ${w?"gray":"blue"} sm" style="width:100%;margin-top:5px" onclick="toggleItem('${i.id}')">${w?"Lepas":o?"Pakai":"Beli"}</button></div>`;}).join("");
-}
-function toggleItem(id){
- const it=AV_ITEMS.find(x=>x.id===id);if(!it)return;
- userData.own=userData.own||[];userData.wear=userData.wear||[];
- if(!userData.own.includes(id)){if((userData.rx||0)<it.p)return say("Roxut kurang");userData.rx-=it.p;userData.own.push(id);}
- if(userData.wear.includes(id))userData.wear=userData.wear.filter(x=>x!==id);
- else{if(it.shirt)userData.wear=userData.wear.filter(x=>!AV_ITEMS.find(z=>z.id===x&&z.shirt));userData.wear.push(id);}
- saveUser();refreshUI();renderShop();buildAvatarMesh();
-}
-
-// ===== STUDIO 3D (gak hitam lagi, ada grid+baseplate+spawn+gizmo) =====
-let stR,stS,stC,stRay,stParts=[],stSel=null,stDragCam=false,stLastX=0,stAngle=0,stInit=false,stGizmo=null;
-function openStudio(){$("vStudio").classList.remove("hide");if(!stInit)initStudio3D();}
-function closeStudio(){$("vStudio").classList.add("hide");}
-function initStudio3D(){
- if(stInit||typeof THREE==="undefined")return;stInit=true;
- stR=new THREE.WebGLRenderer({canvas:$("stc"),antialias:true});
- stS=new THREE.Scene();stS.background=new THREE.Color(0x8794a8);
- stC=new THREE.PerspectiveCamera(50,1,.1,500);
- stS.add(new THREE.AmbientLight(0xffffff,.95));
- const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(20,30,12);stS.add(d);
- const grid=new THREE.GridHelper(80,40,0xffffff,0x9aa7ba);stS.add(grid);
- const base=new THREE.Mesh(new THREE.BoxGeometry(40,.4,40),new THREE.MeshPhongMaterial({color:0x8e99aa}));base.position.y=-.2;base.userData={id:"base",name:"Baseplate",type:"floor",anchored:true,cancollide:true};stS.add(base);stParts.push(base);
- const sp=abox(3,.3,3,0x18a957,0,.05,0);sp.userData={id:"spawn",name:"SpawnLocation",type:"spawn",anchored:true,cancollide:false};stS.add(sp);stParts.push(sp);
- // gizmo panah (merah X, hijau Y, biru Z) biar mirip gambar 5
- const gz=new THREE.Group();
- const axX=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,0),3,0xff3333);
- const axY=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,0),3,0x33cc33);
- const axZ=new THREE.ArrowHelper(new THREE.Vector3(0,0,1),new THREE.Vector3(0,0,0),3,0x3366ff);
- gz.add(axX,axY,axZ);gz.visible=false;stS.add(gz);stGizmo=gz;
- stC.position.set(14,13,14);stC.lookAt(0,1,0);
- stRay=new THREE.Raycaster();
- const c=$("stc");
- c.onpointerdown=e=>{stDragCam=true;stLastX=e.clientX;c.setPointerCapture(e.pointerId)};
- c.onpointermove=e=>{if(!stDragCam)return;stAngle+=(e.clientX-stLastX)*.01;stLastX=e.clientX;stC.position.x=Math.sin(stAngle)*20;stC.position.z=Math.cos(stAngle)*20;stC.lookAt(0,1,0)};
- c.onpointerup=c.onpointercancel=()=>stDragCam=false;
- c.addEventListener("click",stClick);
- resizeStudio();window.addEventListener("resize",resizeStudio);
- renderExplorer();
-}
-function resizeStudio(){if(!stR)return;const w=$("stCenter").clientWidth,h=$("stCenter").clientHeight;stR.setSize(w,h,false);stC.aspect=w/h;stC.updateProjectionMatrix();}
-function addStPart(type){
- if(!stInit)initStudio3D();
- const id="p"+Date.now();let geo,color=0x3a86ff;
- if(type==="sphere"){geo=new THREE.SphereGeometry(1.2,16,16);color=0xff595e;}
- else if(type==="floor"){geo=new THREE.BoxGeometry(8,.3,8);color=0x4caf50;}
- else if(type==="spawn"){geo=new THREE.BoxGeometry(3,.3,3);color=0x18a957;}
- else geo=new THREE.BoxGeometry(2,2,2);
- const m=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({color}));m.position.set((Math.random()-.5)*6,type==="floor"?-.1:1,(Math.random()-.5)*6);
- m.userData={id,name:(type==="spawn"?"SpawnLocation":type[0].toUpperCase()+type.slice(1)+" "+id.slice(-3)),type,anchored:true,cancollide:true};
- stS.add(m);stParts.push(m);renderExplorer();selectStPart(m);
-}
-function renderExplorer(){const el=$("stExplorer");if(!el)return;el.innerHTML=stParts.map(p=>`<div class="part-row ${p===stSel?'sel':''}" onclick="selectStPartById('${p.userData.id}')">${esc(p.userData.name)}</div>`).join("");}
-function selectStPartById(id){const p=stParts.find(x=>x.userData.id===id);if(p)selectStPart(p);}
-function selectStPart(m){stSel=m;renderExplorer();renderStProps();if(stGizmo){stGizmo.position.copy(m.position);stGizmo.visible=true;}}
-function renderStProps(){
- const el=$("stProps");if(!el)return;const p=stSel;if(!p){el.innerHTML="<span class='muted'>Pilih part</span>";return;}
- const u=p.userData,col="#"+p.material.color.getHexString();
- el.innerHTML=`<input value="${esc(u.name)}" onchange="stSet('name',this.value)"><input type="color" value="${col}" onchange="stSet('color',this.value)">X<input type="number" step="0.5" value="${p.position.x.toFixed(1)}" onchange="stSet('x',parseFloat(this.value))">Y<input type="number" step="0.5" value="${p.position.y.toFixed(1)}" onchange="stSet('y',parseFloat(this.value))">Z<input type="number" step="0.5" value="${p.position.z.toFixed(1)}" onchange="stSet('z',parseFloat(this.value))"><label style="display:block"><input type="checkbox" ${u.anchored?"checked":""} onchange="stSet('anchored',this.checked)" style="width:auto"> Anchored</label><label style="display:block"><input type="checkbox" ${u.cancollide?"checked":""} onchange="stSet('cancollide',this.checked)" style="width:auto"> CanCollide</label><button class="btn red sm" style="width:100%;margin-top:6px" onclick="stDelete()">🗑 Hapus</button><button class="btn blue sm" style="width:100%;margin-top:4px" onclick="stDup()">📋 Copy</button>`;
-}
-function stSet(k,v){if(!stSel)return;const p=stSel,u=p.userData;if(k==="name")u.name=v;else if(k==="color")p.material.color.set(v);else if(k==="anchored")u.anchored=v;else if(k==="cancollide")u.cancollide=v;else if(["x","y","z"].includes(k)){p.position[k]=v;if(stGizmo)stGizmo.position.copy(p.position);}renderExplorer();}
-function stDelete(){if(!stSel||stSel.userData.id==="base"||stSel.userData.id==="spawn")return;stS.remove(stSel);stParts=stParts.filter(p=>p!==stSel);stSel=null;if(stGizmo)stGizmo.visible=false;renderExplorer();renderStProps();}
-function stDup(){if(!stSel)return;const c=stSel.clone();c.userData={...stSel.userData,id:"p"+Date.now(),name:stSel.userData.name+" Copy"};c.position.x+=2;stS.add(c);stParts.push(c);renderExplorer();}
-function stTool(m){say("Tool: "+m);}
-function stClick(e){const r=$("stc").getBoundingClientRect();const mx=((e.clientX-r.left)/r.width)*2-1,my=-((e.clientY-r.top)/r.height)*2+1;stRay.setFromCamera({x:mx,y:my},stC);const hits=stRay.intersectObjects(stParts);if(hits.length)selectStPart(hits[0].object);}
-function getStudioMap(){return stParts.filter(p=>p.userData.id!=="base"&&p.userData.id!=="spawn").map(p=>({type:p.userData.type,name:p.userData.name,color:"#"+p.material.color.getHexString(),x:+p.position.x.toFixed(2),y:+p.position.y.toFixed(2),z:+p.position.z.toFixed(2)}));}
-function stSaveMap(){if(!selectedGameId)return say("Publish game dulu");db.ref("games/"+selectedGameId+"/map").set(getStudioMap()).then(()=>say("Map tersimpan!"));}
-function openPublishItemModal(){
- if(!stSel)return say("Pilih part dulu di Studio");
- openModal(`<h3 style="margin:0 0 8px">🧢 Publish Item</h3><input id="piName" placeholder="Nama item" style="width:100%;margin-bottom:6px"><input id="piPrice" type="number" value="25" style="width:100%;margin-bottom:6px"><select id="piSlot" style="width:100%;margin-bottom:8px"><option>Kepala</option><option>Wajah</option><option>Belakang</option><option>Pinggang</option></select><div class="row"><button class="btn blue" style="flex:1" onclick="doPublishItem()">Publish</button><button class="btn gray" onclick="closeModal()">Batal</button></div>`);
-}
-function doPublishItem(){const nm=$("piName").value.trim(),pr=parseInt($("piPrice").value)||25,sl=$("piSlot").value;if(!nm)return say("Isi nama item");db.ref("commItems").push({name:nm,price:pr,slot:sl,color:stSel?stSel.material.color.getHex():0x3a86ff,creator:currentUser.uid,creatorName:userData.name,ts:Date.now()}).then(()=>{closeModal();say("Item dipublish!");});}
-
-// ===== GAME 3D (baseplate, animasi jalan/lompat, multiplayer, bot) =====
-let gR,gS,gC,gP,gState={y:0,vy:0,w:0,s:false,J:0,L:[]},cyaw=0,cpit=.55,camDrag=null,joy={x:0,y:0},jd=0,ac,otherPlayers={},gameChatRef=null,curGameId=null,curServerId=null,posTick=0;
-(function(){
- const jb=$("joy"),kn=$("knob"),gc=$("gc");
- function jm(e){const r=jb.getBoundingClientRect(),max=52;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=Math.hypot(dx,dy);if(m>max){dx*=max/m;dy*=max/m}joy.x=dx/max;joy.y=dy/max;kn.style.left=(37+dx)+"px";kn.style.top=(37+dy)+"px";}
- jb.onpointerdown=e=>{jd=1;jb.setPointerCapture(e.pointerId);jm(e)};
- jb.onpointermove=e=>{if(jd)jm(e)};
- jb.onpointerup=jb.onpointercancel=()=>{jd=0;joy.x=joy.y=0;kn.style.left="38px";kn.style.top="38px";};
- $("bJ").onpointerdown=()=>gState.J=1;
- $("bJ").onpointerup=$("bJ").onpointerleave=()=>gState.J=0;
- gc.onpointerdown=e=>{if(e.clientX>innerWidth*.35)camDrag={x:e.clientX,y:e.clientY};};
- gc.onpointermove=e=>{if(!camDrag)return;cyaw-=(e.clientX-camDrag.x)*.008;cpit=Math.max(.1,Math.min(1.2,cpit+(e.clientY-camDrag.y)*.005));camDrag={x:e.clientX,y:e.clientY};};
- gc.onpointerup=gc.onpointerleave=()=>camDrag=null;
-})();
-function sfx(t){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.connect(g);g.connect(ac.destination);o.type=t==1?"square":"sine";o.frequency.setValueAtTime(t==1?400:t==2?220:600,n);o.frequency.exponentialRampToValueAtTime(t==1?800:t==2?130:900,n+.12);g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.start(n);o.stop(n+.13);}catch(e){}}
-function makeGuyMesh(data){
- const w=data.wear||[],g=new THREE.Group(),add=(...a)=>a.forEach(m=>g.add(m));
- const skin=data.gender==="P"?0xffd8c2:0xf5cd98;
- const shirt=w.includes("baju1")?0xff8cc4:w.includes("baju2")?0x3cb371:0xff7ab8,pants=0x2a4bd8;
- function limb(w2,h2,d2,c,x,y,z,nm){const p=new THREE.Group();p.position.set(x,y,z);p.name=nm;const m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),amat(c));m.position.y=-h2/2;p.add(m);return p;}
- add(abox(1.2,1.2,1.2,skin,0,3.8,0),abox(1.55,1.75,.85,shirt,0,2.25,0),
-  limb(.6,1.7,.6,skin,-1.08,3.1,0,"aL"),limb(.6,1.7,.6,skin,1.08,3.1,0,"aR"),
-  limb(.68,1.5,.68,pants,-.42,1.3,0,"lL"),limb(.68,1.5,.68,pants,.42,1.3,0,"lR"));
- add(abox(.16,.22,.05,0,-.26,3.86,.61),abox(.16,.22,.05,0,.26,3.86,.61));
- if(w.includes("rambut"))add(abox(1.3,.35,1.3,0x2a4bd8,0,4.45,0));
- if(w.includes("topi"))add(abox(1.4,.25,1.4,0xdd2222,0,4.48,0));
- if(w.includes("kacamata"))add(abox(1.28,.25,.08,0x111111,0,3.86,.66));
- if(w.includes("mahkota"))add(abox(1.2,.3,1.2,0xffd700,0,4.48,0));
- // label nama
- const c=document.createElement("canvas");c.width=256;c.height=64;const x=c.getContext("2d");
- x.fillStyle="rgba(0,0,0,.5)";x.fillRect(0,10,256,44);x.fillStyle=data.verified?"#00d4ff":"#fff";x.font="bold 28px Arial";x.textAlign="center";x.fillText((data.name||"Player")+(data.verified?" ✔":""),128,42);
- const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));sp.scale.set(3.8,1,1);sp.position.set(0,5.2,0);g.add(sp);
- return g;
-}
-function setupGame3DWorld(){
- if(gR)return;
- gR=new THREE.WebGLRenderer({canvas:$("gc"),antialias:true});
- gS=new THREE.Scene();gS.background=new THREE.Color(0x8fd3ff);gS.fog=new THREE.Fog(0x8fd3ff,80,220);
- gC=new THREE.PerspectiveCamera(60,1,.1,600);
- gS.add(new THREE.AmbientLight(0xffffff,1));
- const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(40,60,30);gS.add(d);
- const floor=new THREE.Mesh(new THREE.BoxGeometry(400,1,400),new THREE.MeshPhongMaterial({color:0x7ddc5b}));floor.position.y=-.5;gS.add(floor);
- const gr=new THREE.GridHelper(400,100,0xffffff,0x6cc94c);gr.position.y=.02;gS.add(gr);
- window.addEventListener("resize",()=>{if(!gR)return;gR.setSize(innerWidth,innerHeight,false);gC.aspect=innerWidth/innerHeight;gC.updateProjectionMatrix();});
-}
-function enterGame3D(gid,sid){
- curGameId=gid;curServerId=sid||"main";
- setupGame3DWorld();$("vGame").classList.remove("hide");
- gR.setSize(innerWidth,innerHeight,false);gC.aspect=innerWidth/innerHeight;gC.updateProjectionMatrix();
- if(gP)gS.remove(gP);
- gP=makeGuyMesh(userData);gP.position.set(0,0,0);gS.add(gP);
- gState={y:0,vy:0,w:0,s:false,J:0,L:["aL","aR","lL","lR"].map(n=>gP.getObjectByName(n))};cyaw=0;cpit=.55;
- if(currentUser)db.ref("online/"+currentUser.uid).set({name:userData.name,game:gid,gameName:"Baseplate",server:sid,x:0,y:0,z:0,rot:0,wear:userData.wear||[],gender:userData.gender||"L",verified:!!userData.verified});
- if(window._worldRef)db.ref("online").off("value",window._worldRef);
- window._worldRef=s=>{const all=s.val()||{},now=Date.now();
-  Object.keys(all).forEach(uid=>{
-   if(uid===currentUser.uid)return;const p=all[uid];
-   if(p.game!==curGameId||p.server!==curServerId)return;
-   if(p.isBot&&p.expires&&p.expires<now)return;
-   if(!otherPlayers[uid]){const mesh=makeGuyMesh({name:p.name,wear:p.wear||[],gender:p.gender,verified:p.verified});gS.add(mesh);otherPlayers[uid]={mesh,bot:!!p.isBot};}
-   const o=otherPlayers[uid],tx=p.x||0,tz=p.z||0;
-   if(o.bot){o.mesh.position.set(tx,0,tz+Math.sin(now/500+uid.length)*1.4);o.mesh.rotation.y=now/1000;}
-   else{o.mesh.position.lerp(new THREE.Vector3(tx,0,tz),.15);o.mesh.rotation.y=p.rot||0;}
-  });
-  Object.keys(otherPlayers).forEach(uid=>{const p=all[uid];if(!p||p.game!==curGameId||p.server!==curServerId||(p.isBot&&p.expires<now)){gS.remove(otherPlayers[uid].mesh);delete otherPlayers[uid];}});
- };
- db.ref("online").on("value",window._worldRef);
- if(gameChatRef)gameChatRef.off();$("chatBox").innerHTML="";
- gameChatRef=db.ref("chat_game/"+gid+"/"+curServerId).limitToLast(25);
- gameChatRef.on("child_added",s=>{const d=s.val(),el=document.createElement("div");el.style.color=d.name===userData.name?"#8ff3ff":"#fff";el.textContent=d.name+": "+d.msg;$("chatBox").appendChild(el);$("chatBox").scrollTop=99999;});
- gameLoop();
-}
-function gameLoop(){
- if($("vGame").classList.contains("hide"))return;
- requestAnimationFrame(gameLoop);
- const sa=Math.sin(cyaw),ca=Math.cos(cyaw);
- const mx=sa*(-joy.y)-ca*joy.x,mz=ca*(-joy.y)+sa*joy.x,mag=Math.hypot(mx,mz);
- if(mag>.1){gP.position.x+=mx*.26;gP.position.z+=mz*.26;let dd=Math.atan2(mx,mz)-gP.rotation.y;dd=Math.atan2(Math.sin(dd),Math.cos(dd));gP.rotation.y+=dd*.25;gState.w+=.35*mag;}else gState.w=0;
- if(gState.J&&gState.y<=0){gState.vy=.42;sfx(1);}
- gState.vy-=.022;gState.y+=gState.vy;if(gState.y<0){gState.y=0;gState.vy=0;}gP.position.y=gState.y;
- if(gState.y>0)gState.L.forEach(l=>l&&(l.rotation.x=-2.4));
- else{const sw=Math.sin(gState.w)*.8;if(gState.L[0])gState.L[0].rotation.x=sw;if(gState.L[1])gState.L[1].rotation.x=-sw;if(gState.L[2])gState.L[2].rotation.x=-sw;if(gState.L[3])gState.L[3].rotation.x=sw;const st=Math.sin(gState.w)>0;if(st!==gState.s&&mag>.1)sfx(2);gState.s=st;}
- const dist=11;gC.position.set(gP.position.x-sa*Math.cos(cpit)*dist,gState.y+3+Math.sin(cpit)*dist,gP.position.z-ca*Math.cos(cpit)*dist);gC.lookAt(gP.position.x,gState.y+2,gP.position.z);
- posTick++;if(posTick%10===0&&currentUser)db.ref("online/"+currentUser.uid).update({x:+gP.position.x.toFixed(2),y:+gP.position.y.toFixed(2),z:+gP.position.z.toFixed(2),rot:+gP.rotation.y.toFixed(2)});
- gR.render(gS,gC);
-}
-function stopGame(){$("vGame").classList.add("hide");if(currentUser)db.ref("online/"+currentUser.uid).remove();if(window._worldRef){db.ref("online").off("value",window._worldRef);window._worldRef=null;}if(gameChatRef){gameChatRef.off();gameChatRef=null;}Object.values(otherPlayers).forEach(o=>gS&&gS.remove(o.mesh));otherPlayers={};}
-function resetChar(){if(gP){gP.position.set(0,0,0);gState.y=0;gState.vy=0;}}
-function sendGameChat(){
- const v=$("chatInput").value.trim();
- if(!v||!curGameId)return;
- db.ref("chat_game/"+curGameId+"/"+curServerId).push({name:userData.name,msg:v,ts:Date.now()});
- $("chatInput").value="";
-}
-</script>
-<script src="fix.js"></script>
+<script src="app.js"></script>
+<script src="avatar.js"></script>
+<script src="world.js"></script>
+<script src="studio.js"></script>
 </body></html>
