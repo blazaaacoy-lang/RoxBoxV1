@@ -200,3 +200,4 @@ function loadAdList(){
  });
 }
 function delAd(k){db.ref("ads/"+k).remove().then(loadAdList)}
+initFirebase();
