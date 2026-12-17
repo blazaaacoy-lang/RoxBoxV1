@@ -1,20 +1,12 @@
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let app,auth,db,currentUser=null,userData=null;
-let tabNow="home",adT=null,inGame=0;
+let tabNow="home",adT=null,adSkipped=false,inGame=0;
 let onlinePlayers={},friendsData={},pendingReqs={};
+let selectedGameId=null;
 
-const ITEMS=[
- {id:"rambut",n:"Rambut",p:20},{id:"topi",n:"Topi",p:30},{id:"tanduk",n:"Tanduk",p:40},
- {id:"kacamata",n:"Kacamata",p:25},{id:"sayap",n:"Sayap",p:80},{id:"tas",n:"Tas",p:50},
- {id:"jubah",n:"Jubah",p:60},{id:"mahkota",n:"Mahkota",p:100},{id:"berlian",n:"Berlian 💎",p:150},
- {id:"baju1",n:"Baju Pink",p:35,shirt:1},{id:"baju2",n:"Baju Hijau",p:35,shirt:1}
-];
-
-function say(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",2800)}
-
-// Login pakai NAMA (diubah jadi email internal)
 const toEmail=n=>n.toLowerCase().replace(/[^a-z0-9]/g,"")+"@roxbox.app";
+function say(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",2800)}
 
 function initFirebase(){
  app=firebase.initializeApp(firebaseConfig);
@@ -41,38 +33,71 @@ async function doRegister(){
  if(!nm||pw.length<6)return say("Nama & password min 6");
  try{
   const cred=await auth.createUserWithEmailAndPassword(toEmail(nm),pw);
-  await db.ref("users/"+cred.user.uid).set({name:nm,gender:gd,rx:50,own:[],wear:[],accType:"email",created:Date.now()});
+  await db.ref("users/"+cred.user.uid).set({
+   name:nm,gender:gd,rx:50,own:[],wear:[],bio:"",accType:"email",
+   verified:false,created:Date.now()
+  });
  }catch(e){say("Gagal daftar: "+e.message)}
 }
 async function doGuest(){
  try{
   const cred=await auth.signInAnonymously();
   const nm="Guest"+Math.floor(Math.random()*9999);
-  await db.ref("users/"+cred.user.uid).set({name:nm,gender:"L",rx:30,own:[],wear:[],accType:"guest",created:Date.now()});
+  await db.ref("users/"+cred.user.uid).set({
+   name:nm,gender:"L",rx:30,own:[],wear:[],bio:"",accType:"guest",
+   verified:false,created:Date.now()
+  });
  }catch(e){say("Guest gagal: "+e.message)}
 }
 async function loadUserData(){
  const snap=await db.ref("users/"+currentUser.uid).get();
  if(snap.exists())userData=snap.val();
- else{userData={name:"Player",gender:"L",rx:0,own:[],wear:[],accType:currentUser.isAnonymous?"guest":"email"};await db.ref("users/"+currentUser.uid).set(userData)}
+ else{
+  userData={name:"Player",gender:"L",rx:0,own:[],wear:[],bio:"",
+   accType:currentUser.isAnonymous?"guest":"email",verified:false};
+  await db.ref("users/"+currentUser.uid).set(userData);
+ }
+ if(!userData.bio)userData.bio="";
 }
 function saveUser(){if(currentUser)db.ref("users/"+currentUser.uid).update(userData)}
+
 function initAfterLogin(){
- refresh();shop();loadFriends();startOnlineTracking("world");loop();
+ refresh();loadFriends();loadMarket();loadCommunityItems();renderGames();
+ if(typeof setupAvatar==="function")setupAvatar();
+ loop();
 }
 function refresh(){
  if(!userData)return;
- $("rx").textContent=userData.rx;$("nm").textContent=userData.name;
- $("bd").innerHTML=userData.accType==="guest"?'<span style="color:#ffb800">👤 Guest</span>':'<span style="color:var(--diamond)">💎 Terverifikasi</span>';
+ $("rx").textContent=userData.rx;
+ $("nm").innerHTML=esc(userData.name)+(userData.verified?' <span class="verified">✔</span>':"");
+ $("bd").innerHTML=userData.accType==="guest"?'<span style="color:#ffb800">👤 Guest</span>':(userData.verified?'<span class="verified">💎 Terverifikasi</span>':'<span style="color:var(--diamond)">💎 Akun</span>');
+ $("bioShow").textContent=userData.bio||"";
  $("accType").textContent=currentUser?(currentUser.email||"Akun Tamu"):"";
 }
-function tab(t){const L=["home","av","rx"];tabNow=t;
- L.forEach(i=>$("t_"+i).classList.toggle("hide",i!=t));
- document.querySelectorAll("#nav button").forEach((b,i)=>b.classList.toggle("on",L[i]==t));
+function tab(t){
+ const L=["home","detail","av","rx","studio","market","prof"];
+ tabNow=t;
+ L.forEach(i=>{const el=$("t_"+i);if(el)el.classList.toggle("hide",i!=t)});
+ document.querySelectorAll("#nav button").forEach((b,i)=>{
+  const order=["home","av","rx","studio","market","prof"];
+  b.classList.toggle("on",order[i]==t);
+ });
+ if(t==="av"&&typeof drawAvatar==="function")drawAvatar();
+ if(t==="market")loadMarket();
+ if(t==="studio"&&typeof initStudio==="function")initStudio();
 }
-function rename(){const v=$("ni").value.trim();if(v){userData.name=v;saveUser();refresh();$("ni").value=""}}
+function saveProfile(){
+ const nm=$("profName").value.trim(),bio=$("profBio").value.trim();
+ if(nm)userData.name=nm;
+ userData.bio=bio;
+ saveUser();refresh();say("Profil disimpan");
+}
+function loadProfileForm(){
+ $("profName").value=userData.name||"";
+ $("profBio").value=userData.bio||"";
+}
 
-// Teman
+// ===== TEMAN =====
 async function addFriend(){
  const nm=$("friendName").value.trim();if(!nm)return say("Ketik nama teman");
  const snap=await db.ref("users").orderByChild("name").equalTo(nm).get();
@@ -91,7 +116,7 @@ function renderNotif(){
  if(!k.length){el.innerHTML="";return}
  el.innerHTML="<h4 style='color:var(--diamond)'>🔔 Permintaan</h4>"+k.map(uid=>{
   const r=pendingReqs[uid];
-  return `<div class="friend-row"><span>${esc(r.name)}</span><span><button class="btn green" onclick="acceptFriend('${uid}','${esc(r.name)}')">✔</button> <button class="btn red" onclick="rejectFriend('${uid}')">✖</button></span></div>`;
+  return `<div class="friend-row"><span>${esc(r.name)}</span><span><button class="btn green sm" onclick="acceptFriend('${uid}','${esc(r.name)}')">✔</button> <button class="btn red sm" onclick="rejectFriend('${uid}')">✖</button></span></div>`;
  }).join("");
 }
 async function acceptFriend(uid,nm){
@@ -103,69 +128,76 @@ async function acceptFriend(uid,nm){
 function rejectFriend(uid){db.ref("friendRequests/"+currentUser.uid+"/"+uid).remove()}
 function renderFriends(){
  const el=$("friendList"),k=Object.keys(friendsData);
- if(!k.length){el.innerHTML="<small style='color:var(--muted)'>Belum ada teman.</small>";return}
+ if(!k.length){el.innerHTML="<small class='small'>Belum ada teman.</small>";return}
  el.innerHTML=k.map(uid=>{
   const f=friendsData[uid];
-  const on=onlinePlayers[uid]?`<span style="color:#00e676">● Online</span>`:`<span style="color:var(--muted)">○ Offline</span>`;
-  return `<div class="friend-row"><span>${esc(f.name)}<br>${on}</span>${onlinePlayers[uid]?`<button class="btn green" onclick="joinFriend('${uid}')">Join</button>`:""}</div>`;
+  const on=onlinePlayers[uid]?`<span style="color:#00e676">● Online</span>`:`<span class="small">○ Offline</span>`;
+  return `<div class="friend-row"><span>${esc(f.name)}<br>${on}</span>${onlinePlayers[uid]?`<button class="btn green sm" onclick="joinFriend('${uid}')">Join</button>`:""}</div>`;
  }).join("");
 }
-function joinFriend(uid){if(!onlinePlayers[uid])return say("Teman offline");say("Join map teman...");startGame();}
-function startOnlineTracking(mapId){
- db.ref("online/"+currentUser.uid).set({name:userData.name,map:mapId,ts:Date.now()});
+function joinFriend(uid){
+ if(!onlinePlayers[uid])return say("Teman offline");
+ const gid=onlinePlayers[uid].game||"default";
+ say("Join game teman...");
+ if(typeof enterGame==="function")enterGame(gid);
+}
+function startOnlineTracking(gameId){
+ db.ref("online/"+currentUser.uid).set({name:userData.name,game:gameId,ts:Date.now()});
  db.ref("online").on("value",s=>{onlinePlayers=s.val()||{};renderFriends()});
  window.addEventListener("beforeunload",()=>{db.ref("online/"+currentUser.uid).remove()});
 }
 
-// Avatar 2.5D (canvas, ringan, tanpa Three.js)
-function drawAvatar(){
- const c=$("avc");if(!c)return;const x=c.getContext("2d");
- const w=userData.wear||[];
- const g=x.createLinearGradient(0,0,0,300);
- g.addColorStop(0,"#0d2b4e");g.addColorStop(1,"#050d18");
- x.fillStyle=g;x.fillRect(0,0,300,300);
- // badan
- const shirt=w.includes("baju1")?"#ff7ab8":w.includes("baju2")?"#3cb371":"#3a7bd5";
- x.fillStyle=w.includes("berlian")?"#8ff3ff":shirt;
- x.fillRect(110,120,80,100);
- // kepala
- x.fillStyle=userData.gender==="P"?"#ffd8c2":"#f5cd98";
- x.beginPath();x.arc(150,90,38,0,7);x.fill();
- // mata
- x.fillStyle="#000";x.beginPath();x.arc(138,85,4,0,7);x.arc(162,85,4,0,7);x.fill();
- x.beginPath();x.arc(150,100,8,0,Math.PI);x.stroke();
- // item
- if(w.includes("rambut")){x.fillStyle="#2a4bd8";x.fillRect(112,50,76,25);}
- if(w.includes("topi")){x.fillStyle="#dd2222";x.fillRect(110,48,80,15);x.fillRect(130,30,40,20);}
- if(w.includes("kacamata")){x.fillStyle="#111";x.fillRect(125,80,50,8);}
- if(w.includes("mahkota")){x.fillStyle="#ffd700";x.fillRect(120,42,60,14);x.fillRect(130,30,8,14);x.fillRect(146,30,8,14);x.fillRect(162,30,8,14);}
- if(w.includes("sayap")){x.fillStyle="#b04bff";x.beginPath();x.moveTo(110,140);x.lineTo(60,100);x.lineTo(80,180);x.fill();x.beginPath();x.moveTo(190,140);x.lineTo(240,100);x.lineTo(220,180);x.fill();}
- if(w.includes("berlian")){x.fillStyle="rgba(255,255,255,.6)";for(let i=0;i<8;i++){x.beginPath();x.arc(80+Math.random()*140,60+Math.random()*160,3,0,7);x.fill();}}
+// ===== IKLAN & ROXUT =====
+let adIndex=0;
+function watchAd(){
+ const want=parseInt($("rxWant").value)||10;
+ if(want<1)return say("Minimal 1 Roxut");
+ const sec=Math.max(5,want); // 1 Roxut ≈ 1 detik (bisa diubah)
+ adSkipped=false;
+ db.ref("ads").once("value").then(snap=>{
+  const ads=snap.val()?Object.values(snap.val()):[];
+  const adv=$("adv");let url=null;
+  if(ads.length){
+   const a=ads[adIndex%ads.length];adIndex++;
+   if(a&&a.url){url=a.url;adv.innerHTML=`<video id="vd" src="${url}" autoplay loop playsinline style="width:100%;max-height:60vh"></video>`;}
+   else{adv.textContent="IKLAN ROXBOX";}
+  }else{adv.textContent="IKLAN ROXBOX";}
+  let t=sec;$("ov").classList.remove("hide");$("cd").textContent="Sisa "+t+" dtk";
+  clearInterval(adT);
+  adT=setInterval(()=>{
+   t--;$("cd").textContent="Sisa "+t+" dtk";
+   if(t<=0){
+    clearInterval(adT);$("ov").classList.add("hide");adv.innerHTML="";
+    if(!adSkipped){
+     userData.rx+=want;saveUser();refresh();
+     say("+"+want+" Roxut!");
+    }else{say("Iklan di-skip. Gagal dapat Roxut.");}
+   }
+  },1000);
+ });
 }
-function shop(){
- $("shop").innerHTML=ITEMS.map(i=>{
-  const o=(userData.own||[]).includes(i.id),w=(userData.wear||[]).includes(i.id);
-  return `<div style="background:#122540;border:1px solid #1e3a5f;border-radius:10px;padding:8px;text-align:center;font-size:12px">${i.n}<br>${o?"✓":"⬡ "+i.p}<br><button class="btn" style="width:100%;margin-top:6px;padding:6px;font-size:12px" onclick="buy('${i.id}')">${w?"Lepas":o?"Pakai":"Beli"}</button></div>`;
- }).join("");drawAvatar();
+function skipAd(){
+ adSkipped=true;
+ clearInterval(adT);$("ov").classList.add("hide");$("adv").innerHTML="";
+ say("Iklan di-skip. Gagal dapat Roxut.");
 }
-function buy(id){
- const i=ITEMS.find(q=>q.id==id);
- userData.own=userData.own||[];userData.wear=userData.wear||[];
- if(!userData.own.includes(id)){
-  if(userData.rx<i.p){say("Roxut kurang");return}
-  userData.rx-=i.p;userData.own.push(id);
- }
- if(userData.wear.includes(id))userData.wear=userData.wear.filter(q=>q!=id);
- else{if(i.shirt)userData.wear=userData.wear.filter(q=>!ITEMS.find(z=>z.id==q).shirt);userData.wear.push(id)}
- saveUser();shop();
+function uploadAd(){
+ const f=$("adFile").files[0];
+ if(!f)return say("Pilih video dulu");
+ if(f.size>5e6)return say("Video maksimal 5MB (biar cepat)");
+ const r=new FileReader();
+ r.onload=()=>{
+  db.ref("ads").push({url:r.result,name:f.name,ts:Date.now()}).then(()=>{
+   say("Iklan diupload!");
+   loadAdList();
+  });
+ };
+ r.readAsDataURL(f);
 }
-function watch(){
- let sec=10;$("ov").classList.remove("hide");$("cd").textContent="Sisa "+sec+" dtk";
- clearInterval(adT);adT=setInterval(()=>{
-  sec--;$("cd").textContent="Sisa "+sec+" dtk";
-  if(sec<=0){clearInterval(adT);$("ov").classList.add("hide");userData.rx+=10;saveUser();say("+10 Roxut!");}
- },1000);
+function loadAdList(){
+ db.ref("ads").once("value").then(s=>{
+  const d=s.val()||{};
+  $("adList").innerHTML=Object.keys(d).map(k=>`<div class="small">🎬 ${esc(d[k].name||"iklan")} <button class="btn red sm" onclick="delAd('${k}')">Hapus</button></div>`).join("")||"<small class='small'>Belum ada iklan.</small>";
+ });
 }
-function loop(){requestAnimationFrame(loop);if(tabNow==="av")drawAvatar();}
-
-initFirebase();
+function delAd(k){db.ref("ads/"+k).remove().then(loadAdList)}
