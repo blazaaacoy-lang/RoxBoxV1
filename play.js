@@ -1,35 +1,40 @@
-// ===== play.js RoxBox v2 — mandiri, gak butuh studio.js =====
+// ===== play.js RoxBox v3 — mandiri + fix rotasi/bentuk/grid =====
 var RT={on:false,gid:0,parts:[],timers:[],upd:[],host:null,out:null,P:null,game:null,ws:null,fly:false,up:false,dn:false,hooked:false,under:null,guis:[]};
 var RT_AF=Object.getPrototypeOf(async function(){}).constructor;
 
 // ============ FUNGSI PENGGANTI STUDIO.JS (mandiri) ============
-// Pohon node legacy dari array part studio (format {t,x,y,z,sx,sy,sz,c,type,...})
+var D2R=Math.PI/180;
+function isPart(n){return !!n&&(n.cls==="Part"||n.cls==="Ball"||n.cls==="Cylinder"||n.cls==="SpawnLocation")}
+function stParts(node){
+ var out=[];
+ (function w(n){if(!n)return;if(isPart(n))out.push(n);else if(n.cls==="Model")(n.kids||[]).forEach(w)})(node);
+ return out;
+}
+// -- format lama (array part) -> pohon baru, lengkap dengan lantai & spawn
 function stLegacyTree(parts){
- // bikin struktur minimal: [Workspace{kids}, StarterGui{kids}, ServerScriptService{kids}]
- var ws={cls:"Workspace",kids:[],name:"Workspace"};
+ var ws={cls:"Workspace",name:"Workspace",kids:[]};
+ ws.kids.push({cls:"Part",name:"Baseplate",kids:[],x:0,y:-.5,z:0,rx:0,ry:0,rz:0,sx:300,sy:1,sz:300,c:"#8fa3b8",sh:"box",an:true,cc:true,tr:0,grid:true});
+ var sp={cls:"SpawnLocation",name:"SpawnLocation",kids:[],x:0,y:.5,z:0,rx:0,ry:0,rz:0,sx:6,sy:1,sz:6,c:"#2e7d32",sh:"box",an:true,cc:true,tr:0};
+ ws.kids.push(sp);
  (parts||[]).forEach(function(p){
   var t=p.t||p.type||"box";
-  if(t==="spawn")return;
-  ws.kids.push({
-   cls:"Part",
-   name:p.name||("Part_"+t),
-   x:p.x||0,y:p.y||1,z:p.z||0,
+  if(t==="spawn"){sp.x=p.x||0;sp.y=p.y||0;sp.z=p.z||0;return}
+  ws.kids.push({cls:t==="sphere"?"Ball":t==="cylinder"?"Cylinder":"Part",name:p.name||"Part",kids:[],
+   x:p.x||0,y:p.y==null?1:p.y,z:p.z||0,rx:0,ry:0,rz:0,
    sx:p.sx||p.s||2,sy:p.sy||p.s||2,sz:p.sz||p.s||2,
-   c:p.c||p.color||"#3a86ff",
-   shape:t==="sphere"?"sphere":t==="cylinder"?"cylinder":t==="cone"?"cone":"box"
-  });
+   c:p.c||p.color||"#3a86ff",sh:t==="sphere"?"sphere":t==="cylinder"?"cyl":t==="cone"?"cone":"box",an:true,cc:true,tr:0});
  });
- var sg={cls:"StarterGui",kids:[]};
- var ss={cls:"ServerScriptService",kids:[]};
- return [ws,sg,ss];
+ return [ws,{cls:"StarterGui",name:"StarterGui",kids:[]},{cls:"ServerScriptService",name:"ServerScriptService",kids:[]}];
 }
-function isPart(n){return n&&n.cls==="Part"}
+// -- area tabrak (AABB) yang menghitung rotasi
+var _M=null,_E=null;
 function stHalf(r){
- var h={x:(r.sx||2)/2,y:(r.sy||2)/2,z:(r.sz||2)/2};
- return h;
+ if(!_M){_M=new THREE.Matrix4();_E=new THREE.Euler()}
+ _E.set((r.rx||0)*D2R,(r.ry||0)*D2R,(r.rz||0)*D2R,"YXZ");_M.makeRotationFromEuler(_E);
+ var e=_M.elements,a=Math.abs,sx=r.sx||2,sy=r.sy||2,sz=r.sz||2;
+ return {x:(a(e[0])*sx+a(e[4])*sy+a(e[8])*sz)/2,y:(a(e[1])*sx+a(e[5])*sy+a(e[9])*sz)/2,z:(a(e[2])*sx+a(e[6])*sy+a(e[10])*sz)/2};
 }
 function stRgba(color,a){
- // terima hex (#rrggbb) atau rgba
  if(!color)return "rgba(0,0,0,"+a+")";
  if(color.indexOf("rgba")===0)return color;
  var c=color.replace("#","");
@@ -37,32 +42,36 @@ function stRgba(color,a){
  var r=parseInt(c.substr(0,2),16)||0,g=parseInt(c.substr(2,2),16)||0,b=parseInt(c.substr(4,2),16)||0;
  return "rgba("+r+","+g+","+b+","+a+")";
 }
-function stMakeMesh(r){
- var g;
- if(r.sh==="sphere")g=new THREE.SphereGeometry(1,16,12);
- else if(r.sh==="cylinder")g=new THREE.CylinderGeometry(.5,.5,1,16);
- else if(r.sh==="cone")g=new THREE.ConeGeometry(.5,1,16);
- else g=new THREE.BoxGeometry(1,1,1);
- var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:r.c||"#3a86ff"}));
- return m;
+// -- mesh + grid baseplate
+var _G={},_GT=null;
+function stGeo(s){
+ if(_G[s])return _G[s];
+ return _G[s]=s==="sphere"?new THREE.SphereGeometry(.5,20,14):(s==="cyl"||s==="cylinder")?new THREE.CylinderGeometry(.5,.5,1,20):s==="cone"?new THREE.ConeGeometry(.5,1,20):new THREE.BoxGeometry(1,1,1);
 }
-function stApply(mesh,r){
- mesh.position.set(r.x,r.y,r.z);
- mesh.rotation.set(r.rx||0,r.ry||0,r.rz||0);
- mesh.scale.set(r.sx,r.sy,r.sz);
- mesh.material.color.set(r.c||"#3a86ff");
+function stGridTex(){
+ if(_GT)return _GT;
+ var c=document.createElement("canvas");c.width=c.height=64;var x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,64,64);x.strokeStyle="#8a97a6";x.lineWidth=2;x.strokeRect(0,0,64,64);
+ _GT=new THREE.CanvasTexture(c);_GT.wrapS=_GT.wrapT=THREE.RepeatWrapping;return _GT;
+}
+function stMakeMesh(r){
+ var mat=new THREE.MeshLambertMaterial({color:r.c||"#3a86ff"});
+ if(r.n&&r.n.grid){var t=stGridTex().clone();t.needsUpdate=true;mat.map=t}
+ return new THREE.Mesh(stGeo(r.sh||"box"),mat);
+}
+function stApply(m,r){
+ m.position.set(r.x,r.y,r.z);
+ m.rotation.set((r.rx||0)*D2R,(r.ry||0)*D2R,(r.rz||0)*D2R,"YXZ");
+ m.scale.set(r.sx,r.sy,r.sz);
+ var mt=m.material,tr=r.tr||0;
+ mt.color.set(r.c||"#3a86ff");mt.transparent=tr>0;mt.opacity=1-tr;
+ if(mt.map)mt.map.repeat.set(r.sx/8,r.sz/8);
 }
 function stNew(cls,o){
  o=o||{};
- return {cls:"Part",name:o.name||"Part",x:o.x||0,y:o.y||0,z:o.z||0,
-  sx:o.sx||2,sy:o.sy||2,sz:o.sz||2,c:o.color||"#a3a2a5",
-  shape:o.shape||"box",an:o.anchored===true,cc:o.canCollide!==false,tr:o.transparency||0};
-}
-function stParts(node){
- // cari semua Part dalam subtree
- var out=[];
- (function w(n){if(!n)return;if(n.cls==="Part")out.push(n);(n.kids||[]).forEach(w)})(node);
- return out;
+ return {cls:"Part",name:o.name||"Part",kids:[],x:o.x||0,y:o.y||0,z:o.z||0,rx:0,ry:0,rz:0,
+  sx:o.sx||2,sy:o.sy||2,sz:o.sz||2,c:o.color||"#a3a2a5",sh:o.shape||"box",
+  an:o.anchored===true,cc:o.canCollide!==false,tr:o.transparency||0};
 }
 
 // ============ RT ENGINE ============
@@ -109,7 +118,6 @@ function rtBoot(root){
  };
  var sp=null;
  (function w(arr){arr.forEach(function(n){if(isPart(n)){rtAdd(n);if(n.cls==="SpawnLocation"&&!sp)sp=n}else if(n.cls==="Model")w(n.kids)})})(root[0].kids);
- // fallback spawn di baseplate
  if(!sp){W.spawn={x:0,y:4,z:0};W.p={x:0,y:4,z:0,vy:0,ground:false}}
  else W.spawn={x:sp.x,y:sp.y+sp.sy/2+.2,z:sp.z}, W.p={x:sp.x,y:sp.y+sp.sy/2+.2,z:sp.z,vy:0,ground:false};
  rtGui(root[1]);rtHook();rtOut();
@@ -172,7 +180,7 @@ function rtLine(t,c){
 function rtPrint(){rtLine([].slice.call(arguments).join(" "))}
 function rtErr(nm,e){rtLine("⚠ "+nm+": "+(e&&e.message||e),"#ff8a80")}
 function rtSafe(f,a){try{var v=f.apply(null,a);if(v&&v.catch)v.catch(function(e){rtErr("script",e)})}catch(e){rtErr("script",e)}}
-function rtScripts(arr,par){arr.forEach(function(n){if(n.cls==="Script")rtRun(n,par);else rtScripts(n.kids,n)})}
+function rtScripts(arr,par){if(!Array.isArray(arr))return;arr.forEach(function(n){if(n.cls==="Script")rtRun(n,par);else rtScripts(n.kids,n)})}
 function rtRun(n,par){
  var part,gui;
  if(par){if(par.rp)part=rtWrap(par.rp);else if(par.cls==="Model")part=rtModelW(par);else if(par.ge)gui=rtGuiW(par)}
@@ -290,6 +298,17 @@ function rtStep(dt){
  if(p.y<-60)resetChar();
  var c=W.ch,ud=c.userData;
  c.position.set(p.x,p.y,p.z);
+ // -- squash & stretch
+ var wasG=W.wg;W.wg=p.ground;
+ if(p.ground&&!wasG&&(W.vyL||0)<-6)W.sq=Math.min(.5,-W.vyL/30);
+ if(!p.ground&&wasG&&p.vy>1)W.sq=-.3;
+ W.vyL=p.vy;
+ W.sq=W.sq||0;W.sv=W.sv||0;
+ W.sv+=(-W.sq*180-W.sv*9)*dt;W.sq+=W.sv*dt;
+ if(Math.abs(W.sq)<.002&&Math.abs(W.sv)<.02){W.sq=0;W.sv=0}
+ var air=(!p.ground&&!RT.fly)?Math.min(.18,Math.abs(p.vy)/90):0;
+ c.scale.set(1+W.sq*.9-air*.5,1-W.sq+air,1+W.sq*.9-air*.5);
+ // -- animasi jalan
  if(len>.05){var tg=Math.atan2(mx,mz),df=((tg-c.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;c.rotation.y+=df*Math.min(1,dt*12)}
  var sw=(len>.05&&p.ground)?Math.sin(W.t*12)*.9:0,k=Math.min(1,dt*15);
  ud.lL.rotation.x+=(sw-ud.lL.rotation.x)*k;ud.lR.rotation.x+=(-sw-ud.lR.rotation.x)*k;
@@ -320,4 +339,4 @@ function rtLoop(now){
  RT.upd.forEach(function(f){rtSafe(f,[dt])});
  rtPhys(dt);rtStep(dt);rtTouch();rtApply();
  W.ren.render(W.sc,W.cam);
-   }
+}
