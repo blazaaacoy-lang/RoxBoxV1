@@ -75,19 +75,6 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 #modal{position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px}
 #modal.on{display:flex}
 #modalBox{background:#151923;border:1px solid #2a2f3d;border-radius:16px;padding:14px;width:100%;max-width:360px;max-height:86vh;overflow-y:auto}
-#vStudio{position:fixed;inset:0;z-index:200;background:#0c0f15;display:flex;flex-direction:column}
-#stTop{height:46px;background:#d8dbe0;color:#111;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:12px;font-weight:bold;overflow-x:auto}
-#stTop button{background:#f2f3f5;color:#111;border:1px solid #aaa;padding:5px 8px;font-size:11px;border-radius:6px;white-space:nowrap}
-#stTool{display:flex;gap:4px;background:#e6e7ea;padding:5px 8px;overflow-x:auto;border-bottom:1px solid #bbb}
-#stTool button{display:flex;flex-direction:column;align-items:center;font-size:10px;padding:5px 8px;background:#fff;color:#111;border:1px solid #bbb;border-radius:6px;min-width:54px}
-#stBody{flex:1;display:flex;overflow:hidden}
-#stLeft{width:108px;background:#171a22;border-right:1px solid #262b38;overflow-y:auto;padding:6px}
-#stCenter{flex:1;position:relative;background:#1b2230}
-#stCenter canvas{width:100%;height:100%;display:block}
-#stRight{width:130px;background:#171a22;border-left:1px solid #262b38;overflow-y:auto;padding:6px;font-size:11px}
-#stProps input,#stProps select{width:100%;padding:4px;font-size:11px;margin-bottom:4px}
-.part-row{background:#202533;border:1px solid #2a2f3d;border-radius:6px;padding:5px;margin-bottom:4px;font-size:11px;cursor:pointer}
-.part-row.sel{border-color:#2f6bff;background:#1b2d55}
 #vGame{position:fixed;inset:0;z-index:210;background:#000}
 #gc{width:100%;height:100%;display:block;touch-action:none}
 #gameUI{position:absolute;inset:0;pointer-events:none}
@@ -122,7 +109,7 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 
 <div id="main" class="hide">
   <div id="vHome">
-    <div class="card row" style="margin:6px 12px"><input id="searchGame" placeholder="Cari game..." style="flex:1" oninput="renderGames()"><button class="btn green sm" onclick="openPublishModal()">+ Publish</button></div>
+    <div class="card row" style="margin:6px 12px"><input id="searchGame" placeholder="Cari game..." style="flex:1" oninput="renderGames()"><button class="btn green sm" onclick="openStudioLink()">🛠 Buat</button></div>
     <div class="sec-title"><span>👥 Teman</span><span class="muted" id="friendCountLabel">0</span></div>
     <div class="friend-scroll" id="homeFriends"></div>
     <div class="sec-title"><span>Tren Teratas</span></div>
@@ -195,16 +182,6 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
   </div>
 </div>
 
-<div id="vStudio" class="hide">
-  <div id="stTop"><button onclick="closeStudio()">← Keluar</button><button onclick="stSaveMap()">Simpan</button><button onclick="openPublishModal()">🚀 Publish</button><button onclick="openPublishItemModal()">🧢 Item</button></div>
-  <div id="stTool"><button onclick="addStPart('box')">🧊 Part</button><button onclick="addStPart('sphere')">⚪ Bola</button><button onclick="addStPart('floor')">🟩 Lantai</button><button onclick="addStPart('spawn')">🌱 Spawn</button></div>
-  <div id="stBody">
-    <div id="stLeft"><div id="stExplorer"></div></div>
-    <div id="stCenter"><canvas id="stc"></canvas></div>
-    <div id="stRight"><div id="stProps"></div></div>
-  </div>
-</div>
-
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -213,12 +190,10 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 <script src="app.js"></script>
 <script src="avatar.js"></script>
 <script src="world.js"></script>
-<script src="studio.js"></script>
 <script src="play.js"></script>
+<script src="extra.js"></script>
 <script>
-// Tombol Buat → link Vercel (ganti dengan link lo)
-const STUDIO_URL = "https://roxboxstudio.vercel.app/";
-function openStudioLink(){ window.open(STUDIO_URL, "_blank"); 
-}
+const STUDIO_URL = "https://roxboxstudio.vercel.app";
+function openStudioLink(){ var w=window.open(STUDIO_URL,"_blank"); if(!w) location.href=STUDIO_URL; }
 </script>
 </body></html>
