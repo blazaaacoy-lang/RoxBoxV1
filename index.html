@@ -26,8 +26,8 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 .tabs button.on{background:#2f6bff;color:#fff}
 #topBar{position:fixed;top:0;left:0;right:0;height:54px;background:#10131a;border-bottom:1px solid #222736;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:90}
 #topBar .logo{font-size:20px;font-weight:bold}
-#topBar .pill{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:20px;padding:5px 10px;font-size:13px}
-.icon-btn{background:#1b1f2a;border:1px solid #2a2f3d;color:#fff;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;padding:0}
+#topBar .pill{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:20px;padding:5px 10px;font-size:13px;cursor:pointer}
+.icon-btn{background:#1b1f2a;border:1px solid #2a2f3d;color:#fff;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;padding:0;position:relative}
 #main{padding-top:56px;padding-bottom:66px;min-height:100vh}
 .sec-title{font-size:17px;font-weight:bold;margin:12px 12px 6px;display:flex;justify-content:space-between;align-items:center}
 .hscroll{display:flex;gap:10px;overflow-x:auto;padding:4px 12px 8px}
@@ -38,7 +38,8 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px}
 .friend-scroll{display:flex;gap:14px;overflow-x:auto;padding:6px 12px 10px}
 .f-circle{flex:0 0 auto;width:68px;text-align:center;cursor:pointer}
-.f-ava{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#3a6ea5,#1b2b44);border:2px solid #2a3550;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:#fff;margin:0 auto 5px;position:relative}
+.f-ava{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#3a6ea5,#1b2b44);border:2px solid #2a3550;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:#fff;margin:0 auto 5px;position:relative;overflow:hidden}
+.f-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .f-online{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#00e676;border:2px solid #10131a}
 .f-name{font-size:11px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .f-playing{font-size:10px;color:#8b93a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -55,21 +56,22 @@ button,input,select,textarea{font-size:14px;padding:9px 12px;border-radius:10px;
 #avCanvasWrap .top-tabs button{border:0;background:transparent;color:#555;padding:6px 14px;font-size:12px;border-radius:16px;font-weight:bold}
 #avCanvasWrap .top-tabs button.on{background:#d8dee9;color:#111}
 .slots{display:flex;gap:8px;overflow-x:auto;padding:6px 12px}
-.slot{flex:0 0 auto;width:68px;text-align:center;font-size:11px;color:#8b93a7}
+.slot{flex:0 0 auto;width:68px;text-align:center;font-size:11px;color:#8b93a7;cursor:pointer}
 .slot .box{width:68px;height:68px;border-radius:12px;background:#1b1f2a;border:2px solid #2a2f3d;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:4px}
 .slot.on .box{border-color:#fff}
 .item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 12px}
 .item-box{background:#1b1f2a;border:1px solid #2a2f3d;border-radius:12px;padding:8px;text-align:center;font-size:11px}
 .item-box .ic{font-size:26px;margin-bottom:4px}
 #nav{position:fixed;bottom:0;left:0;right:0;height:62px;background:#10131a;border-top:1px solid #222736;display:flex;z-index:95}
-#nav button{flex:1;background:none;border:0;color:#8b93a7;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#nav button{flex:1;background:none;border:0;color:#8b93a7;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
 #nav button.on{color:#fff}
 #nav button .ic{font-size:19px}
 #drawer{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:none}
 #drawer.on{display:block}
 #drawerPanel{position:absolute;top:0;left:0;bottom:0;width:82%;max-width:310px;background:#11141c;padding:16px;overflow-y:auto}
 .dr-user{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.dr-ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#8ff3ff,#2f6bff);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#07111f}
+.dr-ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#8ff3ff,#2f6bff);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#07111f;overflow:hidden}
+.dr-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .dr-menu div{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid #1b1f2a;font-size:14px;cursor:pointer}
 .dr-menu div .badge{margin-left:auto;background:#2f6bff;color:#fff;border-radius:12px;padding:1px 7px;font-size:11px}
 #modal{position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px}
