@@ -1,4 +1,4 @@
-// ===== app.js RoxBox =====
+// ===== app.js RoxBox v3 (lengkap) =====
 var db, auth, ME=null, GAMES=[], CUR=null, curView='home', busy=false, adT=null;
 var DEMO=[
   {id:'demo1',name:'Obby Pelangi',desc:'Lompat sampai garis finish!',creator:'RoxBox',visits:1200,active:12,rating:92,demo:true},
@@ -9,13 +9,11 @@ var DEMO=[
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-// -- firebase init
 try{
   if(!firebase.apps.length && typeof firebaseConfig!=='undefined') firebase.initializeApp(firebaseConfig);
   auth=firebase.auth(); db=firebase.database();
 }catch(e){alert('Firebase error: '+e.message)}
 
-// -- login / daftar
 function showAuth(t){
   $('loginForm').classList.toggle('hide',t!=='login');
   $('regForm').classList.toggle('hide',t!=='reg');
@@ -43,7 +41,7 @@ function doRegister(){
   if(p.length<6) return alert('Password minimal 6');
   busy=true;
   auth.createUserWithEmailAndPassword(toEmail(n),p).then(function(c){
-    var u={name:n,gender:g,rox:100};
+    var u={name:n,gender:g,rox:100,avatar:{skin:'#f1c27d',shirt:'#2f6bff',pants:'#3b3b4f'},verified:false,posture:'normal',rig:'R6'};
     return db.ref('users/'+c.user.uid).set(u).then(function(){
       return db.ref('names/'+n).set(c.user.uid);
     }).then(function(){busy=false;loadUser(c.user)});
@@ -61,10 +59,16 @@ function loadUser(u){
   db.ref('users/'+u.uid).once('value').then(function(s){
     var d=s.val();
     if(!d){
-      d={name:'guest'+Math.floor(1000+Math.random()*9000),gender:'L',rox:50,guest:true};
+      d={name:'guest'+Math.floor(1000+Math.random()*9000),gender:'L',rox:50,guest:true,
+         avatar:{skin:'#f1c27d',shirt:'#2f6bff',pants:'#3b3b4f'}};
       db.ref('users/'+u.uid).set(d);
     }
+    if(!d.avatar) d.avatar={skin:'#f1c27d',shirt:'#2f6bff',pants:'#3b3b4f'};
+    if(!d.verified) d.verified=false;
+    if(!d.posture) d.posture='normal';
+    if(!d.rig) d.rig='R6';
     ME=d; ME.uid=u.uid; ME.friends=d.friends||{};
+    if(!(ME.rox>=0)) ME.rox=0;
     enterApp();
   }).catch(function(e){alert('Gagal baca data: '+e.message)});
 }
@@ -84,7 +88,6 @@ function updateUI(){
 }
 function saveRox(){ db.ref('users/'+ME.uid+'/rox').set(ME.rox); updateUI(); }
 
-// -- navigasi
 function go(v){
   curView=v;
   ['home','detail','avatar','chat'].forEach(function(x){
@@ -101,13 +104,11 @@ function go(v){
   if(v==='chat') renderFriends();
 }
 function toggleDrawer(){ $('drawer').classList.toggle('on'); }
-function focusSearch(){ go('home'); $('searchGame').focus(); }
+function focusSearch(){ go('home'); if($('searchGame'))$('searchGame').focus(); }
 
-// -- modal
 function openModal(html){ $('modalBox').innerHTML=html; $('modal').classList.add('on'); }
 function closeModal(){ $('modal').classList.remove('on'); }
 
-// -- game list
 function thumb(g){
   if(g.thumb) return g.thumb;
   var h=0,s=g.name||'';
@@ -132,14 +133,16 @@ function loadGames(){
 function findGame(id){ for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===id) return GAMES[i]; return null; }
 function renderGames(){
   var q=($('searchGame').value||'').toLowerCase();
-  var list=GAMES.filter(function(g){return (g.name||'').toLowerCase().indexOf(q)>-1});
+  var list=GAMES.filter(function(g){
+    if(g.private && ME && g.creatorUid!==ME.uid) return false;
+    return (g.name||'').toLowerCase().indexOf(q)>-1;
+  });
   list.sort(function(a,b){return (b.visits||0)-(a.visits||0)});
   $('gameList').innerHTML=list.map(function(g){return gcard(g,true)}).join('')||'<div class="muted">Game tidak ditemukan</div>';
-  var tr=GAMES.slice().sort(function(a,b){return (b.active||0)-(a.active||0)}).slice(0,10);
+  var tr=GAMES.filter(function(g){return !g.private||(ME&&g.creatorUid===ME.uid)}).slice().sort(function(a,b){return (b.active||0)-(a.active||0)}).slice(0,10);
   $('trendRow').innerHTML=tr.map(function(g){return gcard(g,false)}).join('');
 }
 
-// -- detail game
 function openGame(id){ CUR=findGame(id); if(!CUR) return; fillDetail(); go('detail'); }
 function fillDetail(){
   $('dThumb').src=thumb(CUR);
@@ -164,7 +167,6 @@ function findServer(){
   fillDetail();
 }
 
-// -- main game + iklan
 function playSelected(){
   if(!CUR) return;
   var n=3;
@@ -185,7 +187,6 @@ function skipAd(){
   else alert('world.js belum dibuat');
 }
 
-// -- publish game
 function openPublishModal(){
   openModal('<h3 style="margin:0 0 8px">🚀 Publish Game</h3>'+
     '<input id="pbName" placeholder="Nama game" style="width:100%;margin-bottom:8px">'+
@@ -197,13 +198,12 @@ function doPublish(){
   var n=$('pbName').value.trim();
   if(!n) return alert('Isi nama game');
   var g={name:n,desc:$('pbDesc').value.trim(),thumb:$('pbThumb').value.trim(),
-    creator:ME.name,cid:ME.uid,visits:0,active:0,rating:90};
+    creator:ME.name,cid:ME.uid,creatorUid:ME.uid,visits:0,active:0,rating:90,private:false,age:'Semua'};
   if(typeof stGetMap==='function') g.map=JSON.stringify(stGetMap());
   db.ref('games').push(g).then(function(){closeModal();alert('Game terpublish!')})
     .catch(function(e){alert(e.message)});
 }
 
-// -- teman
 function addFriend(){
   var n=cleanName($('friendName').value);
   if(!n) return;
@@ -238,7 +238,6 @@ function renderHomeFriends(){
   $('homeFriends').innerHTML=h||'<div class="muted">Tambah teman di tab Chat</div>';
 }
 
-// -- roxut & profil
 function openRoxutModal(){
   openModal('<h3 style="margin:0 0 8px">⬡ Roxut</h3><div class="muted" style="margin-bottom:8px">Saldo: '+ME.rox+'</div>'+
     '<button class="btn gold" style="width:100%" onclick="claimRox()">Klaim +100 Roxut gratis</button>');
@@ -256,4 +255,7 @@ function saveProfile(){
   ME.nick=n;
   db.ref('users/'+ME.uid+'/nick').set(n);
   updateUI(); closeModal();
-  }
+}
+
+function avTab(t){ var a=$('avTabMarket'),b=$('avTabCustom'); if(a&&b){a.classList.toggle('on',t==='market');b.classList.toggle('on',t==='custom')} }
+function setSlot(s){ if(typeof window.stSetSlot==='function') window.stSetSlot(s); }
